@@ -1,13 +1,18 @@
 package com.michaldrabik.ui_settings.sections.scrob
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
+import androidx.activity.result.contract.ActivityResultContracts.RequestPermission
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.michaldrabik.ui_base.BaseFragment
+import com.michaldrabik.ui_base.utilities.events.MessageEvent
 import com.michaldrabik.ui_base.utilities.extensions.launchAndRepeatStarted
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
@@ -23,6 +28,15 @@ class SettingsScrobFragment : BaseFragment<SettingsScrobViewModel>(R.layout.frag
   override val viewModel by viewModels<SettingsScrobViewModel>()
 
   private val binding by viewBinding(FragmentSettingsScrobBinding::bind)
+
+  private var localNetworkPermissionRequested = false
+
+  private val localNetworkPermissionLauncher =
+    registerForActivityResult(RequestPermission()) { granted ->
+      if (!granted) {
+        showSnack(MessageEvent.Info(R.string.textSettingsScrobLocalNetworkDenied))
+      }
+    }
 
   override fun onViewCreated(
     view: View,
@@ -64,6 +78,24 @@ class SettingsScrobFragment : BaseFragment<SettingsScrobViewModel>(R.layout.frag
           else -> getString(R.string.textSettingsScrobWatchlistNotSelected)
         }
     }
+
+    if (uiState.isScrobConfigured) {
+      requestLocalNetworkPermissionIfNeeded()
+    }
+  }
+
+  private fun requestLocalNetworkPermissionIfNeeded() {
+    if (localNetworkPermissionRequested || Build.VERSION.SDK_INT < 37) return
+    val permission = Manifest.permission.ACCESS_LOCAL_NETWORK
+    if (ContextCompat.checkSelfPermission(requireContext(), permission) == PackageManager.PERMISSION_GRANTED) return
+
+    localNetworkPermissionRequested = true
+    MaterialAlertDialogBuilder(requireContext(), com.michaldrabik.ui_base.R.style.AlertDialog)
+      .setBackground(ContextCompat.getDrawable(requireContext(), com.michaldrabik.ui_base.R.drawable.bg_dialog))
+      .setMessage(R.string.textSettingsScrobLocalNetworkRationale)
+      .setPositiveButton(android.R.string.ok) { _, _ -> localNetworkPermissionLauncher.launch(permission) }
+      .setNegativeButton(android.R.string.cancel) { _, _ -> }
+      .show()
   }
 
   private fun showWatchlistDialog() {

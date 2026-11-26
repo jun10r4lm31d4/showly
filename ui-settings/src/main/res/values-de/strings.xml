@@ -117,6 +117,8 @@
   <string name="textSettingsScrobUrlHint">Scrob-URL</string>
   <string name="textSettingsScrobApiKeyHint">Scrob-API-Key</string>
   <string name="textSettingsScrobDialogMessage">Gib die Adresse deiner Scrob-Instanz und die Anmeldedaten ein.</string>
+  <string name="textSettingsScrobLocalNetworkRationale">Android blockiert Verbindungen zu Geräten in deinem lokalen Netzwerk standardmäßig. Möchtest du Showly den Zugriff auf dein lokales Netzwerk erlauben, damit es deine selbst gehostete Scrob-Instanz über IPv6 erreichen kann?</string>
+  <string name="textSettingsScrobLocalNetworkDenied">Zugriff auf das lokale Netzwerk verweigert. Die Scrob-Synchronisierung über IPv6 funktioniert möglicherweise nicht.</string>
   <string name="textSettingsScrobPasswordSetHint">API-Key</string>
   <string name="textSettingsScrobNotConfigured">Nicht konfiguriert</string>
   <string name="textSettingsScrobSyncNowTitle">Jetzt synchronisieren</string>

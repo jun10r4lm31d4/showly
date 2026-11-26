@@ -117,6 +117,8 @@
   <string name="textSettingsScrobUrlHint">Scrob URL</string>
   <string name="textSettingsScrobApiKeyHint">Scrob API 密钥</string>
   <string name="textSettingsScrobDialogMessage">输入您的 Scrob 实例地址和凭据。</string>
+  <string name="textSettingsScrobLocalNetworkRationale">Android 默认阻止连接到本地网络中的设备。是否允许 Showly 访问本地网络，以便通过 IPv6 连接到您自行托管的 Scrob 实例？</string>
+  <string name="textSettingsScrobLocalNetworkDenied">本地网络访问被拒绝。通过 IPv6 进行 Scrob 同步可能无法正常工作。</string>
   <string name="textSettingsScrobPasswordSetHint">API 密钥</string>
   <string name="textSettingsScrobNotConfigured">未配置</string>
   <string name="textSettingsScrobSyncNowTitle">立即同步</string>

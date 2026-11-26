@@ -117,6 +117,8 @@
   <string name="textSettingsScrobUrlHint">Scrob URL\'si</string>
   <string name="textSettingsScrobApiKeyHint">Scrob API anahtarı</string>
   <string name="textSettingsScrobDialogMessage">Scrob örneğinizin adresini ve kimlik bilgilerini girin.</string>
+  <string name="textSettingsScrobLocalNetworkRationale">Android, yerel ağınızdaki cihazlara bağlantıları varsayılan olarak engeller. Showly\'nin yerel ağınıza erişmesine izin vererek kendi barındırdığınız Scrob örneğine IPv6 üzerinden ulaşmasını sağlamak ister misiniz?</string>
+  <string name="textSettingsScrobLocalNetworkDenied">Yerel ağ erişimi reddedildi. Scrob eşitlemesi IPv6 üzerinden çalışmayabilir.</string>
   <string name="textSettingsScrobPasswordSetHint">API anahtarı</string>
   <string name="textSettingsScrobNotConfigured">Yapılandırılmadı</string>
   <string name="textSettingsScrobSyncNowTitle">Şimdi senkronize et</string>

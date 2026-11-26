@@ -117,6 +117,8 @@
   <string name="textSettingsScrobUrlHint">Scrob URL</string>
   <string name="textSettingsScrobApiKeyHint">Scrob API-avain</string>
   <string name="textSettingsScrobDialogMessage">Syötä Scrob-instanssisi osoite ja kirjautumistiedot.</string>
+  <string name="textSettingsScrobLocalNetworkRationale">Android estää oletuksena yhteydet paikallisverkon laitteisiin. Haluatko sallia Showlyn käyttää paikallisverkkoa, jotta se voi tavoittaa omasti isännöidyn Scrob-instanssisi IPv6:n kautta?</string>
+  <string name="textSettingsScrobLocalNetworkDenied">Paikallisverkon käyttö evätty. Scrob-synkronointi IPv6:n kautta ei välttämättä toimi.</string>
   <string name="textSettingsScrobPasswordSetHint">API-avain</string>
   <string name="textSettingsScrobNotConfigured">Ei määritetty</string>
   <string name="textSettingsScrobSyncNowTitle">Synkronoi nyt</string>

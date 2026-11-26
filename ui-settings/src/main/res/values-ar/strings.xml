@@ -117,6 +117,8 @@
   <string name="textSettingsScrobUrlHint">Scrob URL</string>
   <string name="textSettingsScrobApiKeyHint">Scrob API key</string>
   <string name="textSettingsScrobDialogMessage">أدخل عنوان مثيل Scrob الخاص بك وبيانات الاعتماد له.</string>
+  <string name="textSettingsScrobLocalNetworkRationale">يمنع Android الاتصالات بالأجهزة الموجودة على شبكتك المحلية بشكل افتراضي. هل تسمح لـ Showly بالوصول إلى شبكتك المحلية حتى يتمكن من الوصول إلى مثيل Scrob المستضاف ذاتيًا عبر IPv6؟</string>
+  <string name="textSettingsScrobLocalNetworkDenied">تم رفض الوصول إلى الشبكة المحلية. قد لا تعمل مزامنة Scrob عبر IPv6.</string>
   <string name="textSettingsScrobPasswordSetHint">API key</string>
   <string name="textSettingsScrobNotConfigured">غير مهيأ</string>
   <string name="textSettingsScrobSyncNowTitle">مزامنة الآن</string>
