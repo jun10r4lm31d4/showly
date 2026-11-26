@@ -78,6 +78,11 @@ object OkHttpModule {
   @Singleton
   fun providesHttpLoggingInterceptor(): HttpLoggingInterceptor =
     HttpLoggingInterceptor().apply {
+      redactHeader("X-Api-Key")
+      redactHeader("trakt-api-key")
+      redactHeader("Authorization")
+      redactHeader("Cookie")
+      redactHeader("Set-Cookie")
       level = when {
         BuildConfig.DEBUG -> HttpLoggingInterceptor.Level.BODY
         else -> HttpLoggingInterceptor.Level.NONE
