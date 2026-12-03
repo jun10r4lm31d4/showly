@@ -395,6 +395,10 @@ class ProgressFragment :
   override fun onDestroyView() {
     overscrollJob?.cancel()
     overscrollJob = null
+    overscroll?.run {
+      setOverScrollUpdateListener(null)
+      detach()
+    }
     overscroll = null
     adapter = null
     layoutManager = null

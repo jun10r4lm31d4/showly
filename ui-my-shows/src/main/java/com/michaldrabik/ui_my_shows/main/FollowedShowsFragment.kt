@@ -304,6 +304,7 @@ class FollowedShowsFragment :
         resetTranslations()
         requireView().postDelayed(
           {
+            if (view == null) return@postDelayed
             childFragmentManager.fragments.forEach { (it as? OnScrollResetListener)?.onScrollReset() }
           },
           225L,

@@ -43,18 +43,24 @@ class CalendarMoviesWidgetViewsFactory(
   private val adapterItems = mutableListOf<CalendarMovieListItem>()
 
   override fun onDataSetChanged() {
-    runBlocking {
-      mode = settingsRepository.widgets.getWidgetCalendarMode(Mode.MOVIES, widgetId)
-      val items = when (mode) {
-        CalendarMode.PRESENT_FUTURE -> futureItemsCase.loadItems(withFilters = false)
-        CalendarMode.RECENTS -> recentItemsCase.loadItems(withFilters = false)
+    try {
+      runBlocking {
+        val newMode = settingsRepository.widgets.getWidgetCalendarMode(Mode.MOVIES, widgetId)
+        val items = when (newMode) {
+          CalendarMode.PRESENT_FUTURE -> futureItemsCase.loadItems(withFilters = false)
+          CalendarMode.RECENTS -> recentItemsCase.loadItems(withFilters = false)
+        }
+        mode = newMode
+        adapterItems.replace(items)
       }
-      adapterItems.replace(items)
+    } catch (_: InterruptedException) {
+      Thread.currentThread().interrupt()
     }
   }
 
   override fun getViewAt(position: Int) =
-    when (val item = adapterItems[position]) {
+    when (val item = adapterItems.getOrNull(position)) {
+      null -> getLoadingView()
       is CalendarMovieListItem.MovieItem -> createItemRemoteView(item)
       is CalendarMovieListItem.Header -> createHeaderRemoteView(item, showIcon = position == 0)
       is CalendarMovieListItem.Filters -> throw IllegalStateException("Filters should not be in the widget")
@@ -168,7 +174,7 @@ class CalendarMoviesWidgetViewsFactory(
     }
   }
 
-  override fun getItemId(position: Int) = adapterItems[position].movie.traktId
+  override fun getItemId(position: Int) = adapterItems.getOrNull(position)?.movie?.traktId ?: position.toLong()
 
   override fun getLoadingView() = RemoteViews(context.packageName, R.layout.widget_loading_item)
 

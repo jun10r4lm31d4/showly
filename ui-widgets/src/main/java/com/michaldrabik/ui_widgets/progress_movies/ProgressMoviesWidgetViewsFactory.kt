@@ -34,16 +34,20 @@ class ProgressMoviesWidgetViewsFactory(
   private val adapterItems by lazy { mutableListOf<ProgressMovieListItem>() }
 
   override fun onDataSetChanged() {
-    runBlocking {
-      val items = loadItemsCase
-        .loadItems("")
-        .filterIsInstance<ProgressMovieListItem.MovieItem>()
-      adapterItems.replace(items)
+    try {
+      runBlocking {
+        val items = loadItemsCase
+          .loadItems("")
+          .filterIsInstance<ProgressMovieListItem.MovieItem>()
+        adapterItems.replace(items)
+      }
+    } catch (_: InterruptedException) {
+      Thread.currentThread().interrupt()
     }
   }
 
   override fun getViewAt(position: Int): RemoteViews {
-    val item = adapterItems[position] as ProgressMovieListItem.MovieItem
+    val item = adapterItems.getOrNull(position) as? ProgressMovieListItem.MovieItem ?: return getLoadingView()
     return createItemRemoteView(item)
   }
 
@@ -115,7 +119,7 @@ class ProgressMoviesWidgetViewsFactory(
     }
   }
 
-  override fun getItemId(position: Int) = adapterItems[position].movie.traktId
+  override fun getItemId(position: Int) = adapterItems.getOrNull(position)?.movie?.traktId ?: position.toLong()
 
   override fun getLoadingView() = RemoteViews(context.packageName, R.layout.widget_loading_item)
 
