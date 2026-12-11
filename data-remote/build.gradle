@@ -1,5 +1,4 @@
 apply plugin: "com.android.library"
-apply plugin: "kotlin-android"
 apply plugin: 'dagger.hilt.android.plugin'
 apply from: '../versions.gradle'
 
@@ -8,7 +7,11 @@ apply from: '../versions.gradle'
 evaluationDependsOn(':app')
 
 android {
-  kotlinOptions { jvmTarget = "21" }
+  kotlin {
+    compilerOptions {
+      jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21
+    }
+  }
   compileOptions {
     coreLibraryDesugaringEnabled true
     sourceCompatibility JavaVersion.VERSION_21
