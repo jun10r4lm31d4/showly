@@ -8,7 +8,7 @@ android {
     }
   }
   compileOptions {
-    coreLibraryDesugaringEnabled true
+    coreLibraryDesugaringEnabled = true
     sourceCompatibility JavaVersion.VERSION_21
     targetCompatibility JavaVersion.VERSION_21
   }
@@ -28,7 +28,7 @@ android {
     }
   }
 
-  namespace 'com.michaldrabik.ui_navigation'
+  namespace = 'com.michaldrabik.ui_navigation'
   lint {
     targetSdk 36
   }

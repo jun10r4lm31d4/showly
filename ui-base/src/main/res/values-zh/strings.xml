@@ -19,7 +19,7 @@
   <string name="textSeason">第 %1$d 季</string>
   <string name="textSpecials">特辑</string>
   <string name="textEpisode">第 %1$d 集</string>
-  <string name="textSeasonEpisode">S.%02d E.%02d</string>
+  <string name="textSeasonEpisode" formatted="false">S.%02d E.%02d</string>
   <string name="textSortBy">排序：</string>
 
 

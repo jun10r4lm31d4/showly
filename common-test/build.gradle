@@ -8,7 +8,7 @@ android {
     }
   }
   compileOptions {
-    coreLibraryDesugaringEnabled true
+    coreLibraryDesugaringEnabled = true
     sourceCompatibility JavaVersion.VERSION_21
     targetCompatibility JavaVersion.VERSION_21
   }
@@ -33,7 +33,7 @@ android {
     }
   }
 
-  namespace 'com.michaldrabik.test_base'
+  namespace = 'com.michaldrabik.test_base'
   lint {
     targetSdk 36
   }

@@ -8,13 +8,13 @@
   <string name="textShowQuickProgressSubTitle">İlerlemenizi hızlıca güncellemek için son izlenen bölümü seçin.</string>
   <string name="textShowQuickProgressDone">İlerlemeniz güncellendi.</string>
   <string name="textEpisodeDate">Bölüm %1$d | %2$s</string>
-  <string name="textEpisodeTitle">S.%02d E.%02d - \'%s\'</string>
+  <string name="textEpisodeTitle" formatted="false">S.%02d E.%02d - \'%s\'</string>
   <string name="textActorsEmpty">Oyuncular mevcut değil</string>
   <string name="textSeasons">Sezonlar:</string>
   <string name="textSeasonsEmpty">Sezonlar mevcut değil.</string>
   <string name="textTrailer">Fragman</string>
   <string name="textYouMayAlsoLike">Şunları da beğenebilirsiniz</string>
-  <string name="textRuntimeLeftHours">~%sh %sm kaldı</string>
+  <string name="textRuntimeLeftHours" formatted="false">~%sh %sm kaldı</string>
   <string name="textRuntimeLeftMinutes">~%sm kaldı</string>
   <string name="textShowManageLists">Listeleri Yönet</string>
   <string name="textShowManageListsCount">Listeleri Yönet (%d)</string>

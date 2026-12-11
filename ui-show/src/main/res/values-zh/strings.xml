@@ -8,13 +8,13 @@
   <string name="textShowQuickProgressSubTitle">选择最近观看的剧集以快速更新您的进度。</string>
   <string name="textShowQuickProgressDone">您的进度已更新。</string>
   <string name="textEpisodeDate">第 %1$d 集 | %2$s</string>
-  <string name="textEpisodeTitle">S.%02d E.%02d - \'%s\'</string>
+  <string name="textEpisodeTitle" formatted="false">S.%02d E.%02d - \'%s\'</string>
   <string name="textActorsEmpty">演员信息不可用</string>
   <string name="textSeasons">季度：</string>
   <string name="textSeasonsEmpty">季度信息不可用。</string>
   <string name="textTrailer">预告片</string>
   <string name="textYouMayAlsoLike">您可能也喜欢</string>
-  <string name="textRuntimeLeftHours">~还剩 %sh %sm</string>
+  <string name="textRuntimeLeftHours" formatted="false">~还剩 %sh %sm</string>
   <string name="textRuntimeLeftMinutes">~还剩 %sm</string>
   <string name="textShowManageLists">管理列表</string>
   <string name="textShowManageListsCount">管理列表 (%d)</string>

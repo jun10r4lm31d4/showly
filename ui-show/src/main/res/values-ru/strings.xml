@@ -8,13 +8,13 @@
   <string name="textShowQuickProgressSubTitle">Выберите последнюю просмотренную серию, чтобы быстро обновить ваш прогресс.</string>
   <string name="textShowQuickProgressDone">Ваш прогресс был обновлен.</string>
   <string name="textEpisodeDate">Серия %1$d | %2$s</string>
-  <string name="textEpisodeTitle">S.%02d E.%02d - \'%s\'</string>
+  <string name="textEpisodeTitle" formatted="false">S.%02d E.%02d - \'%s\'</string>
   <string name="textActorsEmpty">Актеры недоступны</string>
   <string name="textSeasons">Сезоны:</string>
   <string name="textSeasonsEmpty">Сезоны недоступны.</string>
   <string name="textTrailer">Трейлер</string>
   <string name="textYouMayAlsoLike">Вам также может понравиться</string>
-  <string name="textRuntimeLeftHours">~осталось %sh %sm</string>
+  <string name="textRuntimeLeftHours" formatted="false">~осталось %sh %sm</string>
   <string name="textRuntimeLeftMinutes">~осталось %sm</string>
   <string name="textShowManageLists">Управление списками</string>
   <string name="textShowManageListsCount">Управление списками (%d)</string>

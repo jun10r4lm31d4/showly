@@ -19,7 +19,7 @@
   <string name="textSeason">الموسم %1$d</string>
   <string name="textSpecials">حلقات خاصة</string>
   <string name="textEpisode">الحلقة %1$d</string>
-  <string name="textSeasonEpisode">م.%02d ح.%02d</string>
+  <string name="textSeasonEpisode" formatted="false">م.%02d ح.%02d</string>
   <string name="textSortBy">فرز حسب:</string>
 
 

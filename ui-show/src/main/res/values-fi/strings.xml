@@ -8,13 +8,13 @@
   <string name="textShowQuickProgressSubTitle">Valitse viimeksi nähty jakso päivittääksesi edistymisesi nopeasti.</string>
   <string name="textShowQuickProgressDone">Edistymisesi on päivitetty.</string>
   <string name="textEpisodeDate">Jakso %1$d | %2$s</string>
-  <string name="textEpisodeTitle">K.%02d J.%02d - \'%s\'</string>
+  <string name="textEpisodeTitle" formatted="false">K.%02d J.%02d - \'%s\'</string>
   <string name="textActorsEmpty">Näyttelijöitä ei ole saatavilla</string>
   <string name="textSeasons">Kaudet:</string>
   <string name="textSeasonsEmpty">Kausia ei ole saatavilla.</string>
   <string name="textTrailer">Traileri</string>
   <string name="textYouMayAlsoLike">Saatat pitää myös näistä</string>
-  <string name="textRuntimeLeftHours">~%sh %sm jäljellä</string>
+  <string name="textRuntimeLeftHours" formatted="false">~%sh %sm jäljellä</string>
   <string name="textRuntimeLeftMinutes">~%sm jäljellä</string>
   <string name="textShowManageLists">Hallitse listoja</string>
   <string name="textShowManageListsCount">Hallitse listoja (%d)</string>

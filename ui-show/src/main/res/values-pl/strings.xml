@@ -8,13 +8,13 @@
   <string name="textShowQuickProgressSubTitle">Wybierz ostatnio obejrzany odcinek, aby szybko zaktualizować swój postęp.</string>
   <string name="textShowQuickProgressDone">Twój postęp został zaktualizowany.</string>
   <string name="textEpisodeDate">Odcinek %1$d | %2$s</string>
-  <string name="textEpisodeTitle">S.%02d E.%02d - \'%s\'</string>
+  <string name="textEpisodeTitle" formatted="false">S.%02d E.%02d - \'%s\'</string>
   <string name="textActorsEmpty">Aktorzy nie są dostępni</string>
   <string name="textSeasons">Sezony:</string>
   <string name="textSeasonsEmpty">Sezony nie są dostępne.</string>
   <string name="textTrailer">Zwiastun</string>
   <string name="textYouMayAlsoLike">Może Ci się spodobać</string>
-  <string name="textRuntimeLeftHours">~pozostało %sh %sm</string>
+  <string name="textRuntimeLeftHours" formatted="false">~pozostało %sh %sm</string>
   <string name="textRuntimeLeftMinutes">~pozostało %sm</string>
   <string name="textShowManageLists">Zarządzaj listami</string>
   <string name="textShowManageListsCount">Zarządzaj listami (%d)</string>

@@ -19,7 +19,7 @@
   <string name="textSeason">Sæson %1$d</string>
   <string name="textSpecials">Specials</string>
   <string name="textEpisode">Episode %1$d</string>
-  <string name="textSeasonEpisode">S.%02d E.%02d</string>
+  <string name="textSeasonEpisode" formatted="false">S.%02d E.%02d</string>
   <string name="textSortBy">Sorter efter:</string>
 
 

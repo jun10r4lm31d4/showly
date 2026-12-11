@@ -19,7 +19,7 @@
   <string name="textSeason">Сезон %1$d</string>
   <string name="textSpecials">Спецвипуски</string>
   <string name="textEpisode">Серія %1$d</string>
-  <string name="textSeasonEpisode">S.%02d E.%02d</string>
+  <string name="textSeasonEpisode" formatted="false">S.%02d E.%02d</string>
   <string name="textSortBy">Сортувати за:</string>
 
 

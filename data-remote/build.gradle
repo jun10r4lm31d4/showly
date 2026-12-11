@@ -13,7 +13,7 @@ android {
     }
   }
   compileOptions {
-    coreLibraryDesugaringEnabled true
+    coreLibraryDesugaringEnabled = true
     sourceCompatibility JavaVersion.VERSION_21
     targetCompatibility JavaVersion.VERSION_21
   }
@@ -61,7 +61,7 @@ android {
     }
   }
 
-  namespace 'com.michaldrabik.data_remote'
+  namespace = 'com.michaldrabik.data_remote'
   lint {
     targetSdk 36
   }

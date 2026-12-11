@@ -8,13 +8,13 @@
   <string name="textShowQuickProgressSubTitle">Selectează ultimul episod vizionat pentru a-ți actualiza rapid progresul.</string>
   <string name="textShowQuickProgressDone">Progresul tău a fost actualizat.</string>
   <string name="textEpisodeDate">Episodul %1$d | %2$s</string>
-  <string name="textEpisodeTitle">S.%02d E.%02d - \'%s\'</string>
+  <string name="textEpisodeTitle" formatted="false">S.%02d E.%02d - \'%s\'</string>
   <string name="textActorsEmpty">Actorii nu sunt disponibili</string>
   <string name="textSeasons">Sezoane:</string>
   <string name="textSeasonsEmpty">Sezoanele nu sunt disponibile.</string>
   <string name="textTrailer">Trailer</string>
   <string name="textYouMayAlsoLike">S-ar putea să-ți placă și</string>
-  <string name="textRuntimeLeftHours">~%sh %sm rămase</string>
+  <string name="textRuntimeLeftHours" formatted="false">~%sh %sm rămase</string>
   <string name="textRuntimeLeftMinutes">~%sm rămase</string>
   <string name="textShowManageLists">Gestionează listele</string>
   <string name="textShowManageListsCount">Gestionează listele (%d)</string>

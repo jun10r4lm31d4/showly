@@ -8,13 +8,13 @@
   <string name="textShowQuickProgressSubTitle">Vælg sidst sete episode for hurtigt at opdatere dit fremskridt.</string>
   <string name="textShowQuickProgressDone">Dit fremskridt er blevet opdateret.</string>
   <string name="textEpisodeDate">Episode %1$d | %2$s</string>
-  <string name="textEpisodeTitle">S.%02d E.%02d - \'%s\'</string>
+  <string name="textEpisodeTitle" formatted="false">S.%02d E.%02d - \'%s\'</string>
   <string name="textActorsEmpty">Skuespillere er ikke tilgængelige</string>
   <string name="textSeasons">Sæsoner:</string>
   <string name="textSeasonsEmpty">Sæsoner ikke tilgængelige.</string>
   <string name="textTrailer">Trailer</string>
   <string name="textYouMayAlsoLike">Du vil måske også kunne lide</string>
-  <string name="textRuntimeLeftHours">~%sh %sm tilbage</string>
+  <string name="textRuntimeLeftHours" formatted="false">~%sh %sm tilbage</string>
   <string name="textRuntimeLeftMinutes">~%sm tilbage</string>
   <string name="textShowManageLists">Administrer lister</string>
   <string name="textShowManageListsCount">Administrer lister (%d)</string>
