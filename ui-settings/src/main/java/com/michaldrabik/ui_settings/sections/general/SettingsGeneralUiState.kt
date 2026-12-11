@@ -3,16 +3,20 @@ package com.michaldrabik.ui_settings.sections.general
 import com.michaldrabik.common.Config
 import com.michaldrabik.ui_base.common.AppCountry
 import com.michaldrabik.ui_base.dates.AppDateFormat
-import com.michaldrabik.ui_model.AppTheme
+import com.michaldrabik.ui_base.utilities.events.Event
 import com.michaldrabik.ui_model.ProgressDateSelectionType
 import com.michaldrabik.ui_model.ProgressNextEpisodeType
 import com.michaldrabik.ui_model.Settings
 import com.michaldrabik.ui_settings.helpers.AppLanguage
+import com.michaldrabik.ui_settings.helpers.AppTheme
 
 data class SettingsGeneralUiState(
   val settings: Settings? = null,
   val language: AppLanguage = AppLanguage.ENGLISH,
-  val theme: AppTheme = AppTheme.SYSTEM,
+  val theme: AppTheme = AppTheme.DARK,
+  val dynamicColors: Boolean = false,
+  val amoled: Boolean = false,
+  val recreateActivity: Event<Boolean>? = null,
   val country: AppCountry? = null,
   val dateFormat: AppDateFormat? = null,
   val moviesEnabled: Boolean = true,

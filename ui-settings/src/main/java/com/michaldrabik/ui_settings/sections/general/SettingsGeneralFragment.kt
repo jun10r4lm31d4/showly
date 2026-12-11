@@ -13,11 +13,11 @@ import com.michaldrabik.ui_base.BaseFragment
 import com.michaldrabik.ui_base.common.AppCountry
 import com.michaldrabik.ui_base.dates.AppDateFormat
 import com.michaldrabik.ui_base.dates.DateFormatProvider
+import android.os.Build
 import com.michaldrabik.ui_base.utilities.extensions.launchAndRepeatStarted
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_base.utilities.viewBinding
-import com.michaldrabik.ui_model.AppTheme
 import com.michaldrabik.ui_model.ProgressDateSelectionType
 import com.michaldrabik.ui_model.ProgressDateSelectionType.ALWAYS_ASK
 import com.michaldrabik.ui_model.ProgressDateSelectionType.NOW
@@ -28,10 +28,18 @@ import com.michaldrabik.ui_model.Settings
 import com.michaldrabik.ui_settings.R
 import com.michaldrabik.ui_settings.databinding.FragmentSettingsGeneralBinding
 import com.michaldrabik.ui_settings.helpers.AppLanguage
+import com.michaldrabik.ui_settings.helpers.AppTheme
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class SettingsGeneralFragment : BaseFragment<SettingsGeneralViewModel>(R.layout.fragment_settings_general) {
+
+  companion object {
+    /**
+     * Matches the disabled alpha the button and chip state lists already use, so a greyed row reads the same as every other disabled control.
+     */
+    private const val DISABLED_ALPHA = 0.5F
+  }
 
   override val viewModel by viewModels<SettingsGeneralViewModel>()
   private val binding by viewBinding(FragmentSettingsGeneralBinding::bind)
@@ -51,6 +59,7 @@ class SettingsGeneralFragment : BaseFragment<SettingsGeneralViewModel>(R.layout.
   private fun setupView() {
     with(binding) {
       settingsTabletColumns.visibleIf(isTablet)
+      settingsDynamicColors.visibleIf(Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
 
       settingsIncludeSpecials.onClick {
         viewModel.enableSpecialSeasons(!settingsIncludeSpecialsSwitch.isChecked)
@@ -74,7 +83,8 @@ class SettingsGeneralFragment : BaseFragment<SettingsGeneralViewModel>(R.layout.
 
         renderSettings(settings)
         renderLanguage(language)
-        renderTheme(theme)
+        renderTheme(theme, amoled)
+        renderDynamicColors(dynamicColors)
         renderCountry(country)
         renderProgressType(progressNextType)
         renderDateSelection(progressDateSelectionType)
@@ -83,6 +93,9 @@ class SettingsGeneralFragment : BaseFragment<SettingsGeneralViewModel>(R.layout.
         renderTabletColumns(tabletColumns)
 
         if (restartApp) restartApp()
+        // A theme lands while the Activity is being created, so the change needs a fresh one.
+        // Consumed rather than read: recreate() is a configuration change, so this ViewModel outlives it and a flag left standing would recreate on every render.
+        if (recreateActivity?.consume() == true) requireActivity().recreate()
       }
     }
   }
@@ -101,27 +114,30 @@ class SettingsGeneralFragment : BaseFragment<SettingsGeneralViewModel>(R.layout.
     }
   }
 
-  private fun renderTheme(theme: AppTheme) {
+  private fun renderTheme(
+    theme: AppTheme,
+    amoled: Boolean,
+  ) {
     with(binding) {
       settingsThemeValue.setText(theme.displayName)
-      settingsTheme.onClick {
-        showThemeDialog(theme)
-      }
+      settingsTheme.onClick { showThemeDialog(theme) }
+
+      // AMOLED only has something to act on where the theme can end up dark.
+      // The switch still shows the stored value while it is disabled, so a trip through Light and back leaves the choice intact.
+      val canBeDark = theme.canBeDark
+      settingsAmoled.isEnabled = canBeDark
+      settingsAmoledSwitch.isEnabled = canBeDark
+      settingsAmoled.alpha = if (canBeDark) 1F else DISABLED_ALPHA
+      settingsAmoledSwitch.isChecked = amoled
+      settingsAmoled.onClick { if (canBeDark) viewModel.setAmoled(!amoled) }
     }
   }
 
-  private fun showThemeDialog(currentTheme: AppTheme) {
-    val options = AppTheme.values()
-    val selected = options.indexOf(currentTheme)
-
-    MaterialAlertDialogBuilder(requireContext(), com.michaldrabik.ui_base.R.style.AlertDialog)
-      .setBackground(ContextCompat.getDrawable(requireContext(), com.michaldrabik.ui_base.R.drawable.bg_dialog))
-      .setSingleChoiceItems(options.map { getString(it.displayName) }.toTypedArray(), selected) { dialog, index ->
-        if (index != selected) {
-          viewModel.setTheme(options[index])
-        }
-        dialog.dismiss()
-      }.show()
+  private fun renderDynamicColors(enabled: Boolean) {
+    with(binding) {
+      settingsDynamicColorsSwitch.isChecked = enabled
+      settingsDynamicColors.onClick { viewModel.setDynamicColors(!enabled) }
+    }
   }
 
   private fun renderTabletColumns(columns: Int) {
@@ -188,6 +204,20 @@ class SettingsGeneralFragment : BaseFragment<SettingsGeneralViewModel>(R.layout.
         .format(nowUtc().toLocalZone())
       settingsDateFormat.onClick { showDateFormatDialog(format, language) }
     }
+  }
+
+  private fun showThemeDialog(theme: AppTheme) {
+    val options = AppTheme.entries
+    val selected = options.indexOf(theme)
+
+    MaterialAlertDialogBuilder(requireContext(), com.michaldrabik.ui_base.R.style.AlertDialog)
+      .setBackground(ContextCompat.getDrawable(requireContext(), com.michaldrabik.ui_base.R.drawable.bg_dialog))
+      .setSingleChoiceItems(options.map { getString(it.displayName) }.toTypedArray(), selected) { dialog, index ->
+        if (index != selected) {
+          viewModel.setTheme(options[index])
+        }
+        dialog.dismiss()
+      }.show()
   }
 
   private fun showLanguageDialog(language: AppLanguage) {

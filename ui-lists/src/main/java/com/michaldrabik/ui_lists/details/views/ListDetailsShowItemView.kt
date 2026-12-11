@@ -127,8 +127,8 @@ class ListDetailsShowItemView : ListDetailsItemView {
         val inCollection = item.isWatched || item.isWatchlist
         visibleIf(inCollection)
         if (inCollection) {
-          val color = if (item.isWatched) com.michaldrabik.ui_base.R.color.colorAccent else com.michaldrabik.ui_base.R.color.colorGrayLight
-          imageTintList = ColorStateList.valueOf(ContextCompat.getColor(context, color))
+          val color = if (item.isWatched) context.colorFromAttr(androidx.appcompat.R.attr.colorAccent) else ContextCompat.getColor(context, com.michaldrabik.ui_base.R.color.colorGrayLight)
+          imageTintList = ColorStateList.valueOf(color)
         }
       }
     }

@@ -109,7 +109,7 @@ class ProgressMoviesItemView : MovieView<ProgressMovieListItem.MovieItem> {
         RATING -> {
           progressMovieItemRating.visible()
           progressMovieItemRatingStar.visible()
-          progressMovieItemRatingStar.imageTintList = context.colorStateListFromAttr(android.R.attr.colorAccent)
+          progressMovieItemRatingStar.imageTintList = context.colorStateListFromAttr(androidx.appcompat.R.attr.colorAccent)
           val rating = String.format(Locale.ENGLISH, "%.1f", item.movie.rating)
           if (item.spoilers.isMyShowsRatingsHidden) {
             progressMovieItemRating.tag = rating

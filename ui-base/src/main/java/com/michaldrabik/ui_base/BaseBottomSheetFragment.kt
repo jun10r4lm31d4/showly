@@ -11,6 +11,7 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.michaldrabik.ui_base.utilities.NavigationHost
+import com.michaldrabik.ui_base.utilities.ThemeOverlays
 
 abstract class BaseBottomSheetFragment(
   @LayoutRes val layoutResId: Int,
@@ -22,6 +23,7 @@ abstract class BaseBottomSheetFragment(
     savedInstanceState: Bundle?,
   ): View {
     val contextThemeWrapper = ContextThemeWrapper(requireActivity(), R.style.AppTheme)
+    ThemeOverlays.apply(contextThemeWrapper)
     return inflater.cloneInContext(contextThemeWrapper).inflate(layoutResId, container, false)
   }
 

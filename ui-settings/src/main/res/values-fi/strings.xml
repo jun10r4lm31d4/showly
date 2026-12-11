@@ -91,26 +91,15 @@
   <string name="textNextEpisodeOldest">Vanhin katsomaton jakso</string>
   <string name="textDateSelectionAsk">Kysy aina</string>
   <string name="textDateSelectionNow">Aina \"Nyt\"</string>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  <string name="textThemeSystem">Seuraa järjestelmää</string>
+  <string name="textThemeLight">Vaalea</string>
   <string name="textTransparency100">Läpinäkymätön</string>
+  <string name="textThemeDark">Tumma</string>
+  <string name="textSettingsDynamicColorsTitle">Dynaamiset värit</string>
+  <string name="textSettingsDynamicColorsSummary">Käytä taustakuvan värejä.</string>
+  <string name="textSettingsAmoledTitle">Täysin musta (AMOLED)</string>
+  <string name="textSettingsAmoledSummary">Käytä täysin mustia taustoja, kun sovellus on tumma.</string>
+
   <string name="textSettingsScrob">Scrob-synkronointi</string>
   <string name="textSettingsScrobTitle">Scrob-kirjautumistiedot</string>
   <string name="textSettingsScrobDescription">Synkronoi oman Scrob-instanssisi kanssa</string>

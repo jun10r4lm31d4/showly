@@ -14,7 +14,6 @@ import com.michaldrabik.repository.utilities.BooleanPreference
 import com.michaldrabik.repository.utilities.EnumPreference
 import com.michaldrabik.repository.utilities.LongPreference
 import com.michaldrabik.repository.utilities.StringPreference
-import com.michaldrabik.ui_model.AppTheme
 import com.michaldrabik.ui_model.ProgressDateSelectionType
 import com.michaldrabik.ui_model.ProgressDateSelectionType.ALWAYS_ASK
 import com.michaldrabik.ui_model.ProgressNextEpisodeType
@@ -44,6 +43,9 @@ class SettingsRepository @Inject constructor(
 
   companion object Key {
     const val LANGUAGE = "KEY_LANGUAGE"
+    private const val THEME_ID = "KEY_THEME_ID"
+    private const val THEME_DYNAMIC_COLORS = "KEY_THEME_DYNAMIC_COLORS"
+    private const val THEME_AMOLED = "KEY_THEME_AMOLED"
     private const val COUNTRY = "KEY_COUNTRY"
     private const val DATE_FORMAT = "KEY_DATE_FORMAT"
     private const val MODE = "KEY_MOVIES_MODE"
@@ -58,7 +60,6 @@ class SettingsRepository @Inject constructor(
     private const val PROGRESS_NEXT_EPISODE_TYPE = "PROGRESS_NEXT_EPISODE_TYPE"
     private const val PROGRESS_DATE_SELECTION_TYPE = "PROGRESS_DATE_SELECTION_TYPE"
     private const val LOCALE_INITIALISED = "LOCALE_INITIALISED"
-    private const val THEME = "KEY_THEME"
   }
 
   suspend fun isInitialized() =
@@ -85,6 +86,39 @@ class SettingsRepository @Inject constructor(
   var installTimestamp by LongPreference(preferences, INSTALL_TIMESTAMP, 0L)
   var streamingsEnabled by BooleanPreference(preferences, STREAMINGS_ENABLED, true)
   var isMoviesEnabled by BooleanPreference(preferences, MOVIES_ENABLED, true)
+
+  /**
+   * The selected theme's id, as named by AppTheme in ui-settings.
+   * Stored as a string for the same reason language and country are: the enum lives in the UI layer and this module cannot see it.
+   *
+   * The default is the theme the app shipped with before it had any others.
+   * No migration is needed from the old int key - the picker only ever offered one entry, so every existing install was already on dark.
+   * The old DYNAMIC_* ids from before dynamic colours became a separate switch are still resolved by AppTheme.fromId.
+   */
+  var themeId by StringPreference(preferences, THEME_ID, "DARK")
+
+  /**
+   * Whether to draw colours from the wallpaper on devices that support dynamic colours.
+   * Independent of [themeId] on purpose: either brightness can be combined with it.
+   *
+   * An install from before the split stored this choice inside the theme id. When the key is missing, the old DYNAMIC_ id is the only place it can come from, and that result is written back once so that later changing the theme cannot turn the switch off by accident.
+   */
+  var isDynamicColors: Boolean
+    get() {
+      if (preferences.contains(THEME_DYNAMIC_COLORS)) {
+        return preferences.getBoolean(THEME_DYNAMIC_COLORS, false)
+      }
+      val migrated = preferences.getString(THEME_ID, null)?.startsWith("DYNAMIC_") == true
+      preferences.edit { putBoolean(THEME_DYNAMIC_COLORS, migrated) }
+      return migrated
+    }
+    set(value) = preferences.edit { putBoolean(THEME_DYNAMIC_COLORS, value) }
+
+  /**
+   * Whether to black out backgrounds wherever the theme resolves to dark.
+   * Independent of [themeId] on purpose: the switch keeps its value while a light theme is selected, so coming back to a dark one restores what the user chose.
+   */
+  var isAmoled by BooleanPreference(preferences, THEME_AMOLED)
   var language by StringPreference(preferences, LANGUAGE, DEFAULT_LANGUAGE)
   var country by StringPreference(preferences, COUNTRY, DEFAULT_COUNTRY)
   var dateFormat by StringPreference(preferences, DATE_FORMAT, DEFAULT_DATE_FORMAT)
@@ -105,8 +139,6 @@ class SettingsRepository @Inject constructor(
     ProgressDateSelectionType::class.java,
   )
   var isLocaleInitialised by BooleanPreference(preferences, LOCALE_INITIALISED, false)
-
-  var theme by EnumPreference(preferences, THEME, AppTheme.SYSTEM, AppTheme::class.java)
 
   var mode: Mode
     get() {

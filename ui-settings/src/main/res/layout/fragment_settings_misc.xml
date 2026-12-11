@@ -25,13 +25,13 @@
     <TextView
       style="@style/Settings.Title"
       android:text="@string/textSettingsRateAppTitle"
-      android:textColor="?attr/colorAccent"
+      android:textColor="?attr/colorAccentText"
       />
 
     <TextView
       style="@style/Settings.Summary"
       android:text="@string/textSettingsRateAppSummary"
-      android:textColor="?attr/colorAccent"
+      android:textColor="?attr/colorAccentText"
       />
 
   </LinearLayout>

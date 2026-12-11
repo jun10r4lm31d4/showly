@@ -91,26 +91,15 @@
   <string name="textNextEpisodeOldest">أقدم حلقة غير مشاهدة</string>
   <string name="textDateSelectionAsk">اسأل دائماً</string>
   <string name="textDateSelectionNow">دائماً \"الآن\"</string>
+  <string name="textThemeSystem">اتّباع النظام</string>
+  <string name="textThemeLight">فاتح</string>
+  <string name="textTransparency100">غير شفاف</string>
+  <string name="textThemeDark">داكن</string>
+  <string name="textSettingsDynamicColorsTitle">ألوان ديناميكية</string>
+  <string name="textSettingsDynamicColorsSummary">استخدم الألوان من خلفية الشاشة.</string>
+  <string name="textSettingsAmoledTitle">أسود نقي (AMOLED)</string>
+  <string name="textSettingsAmoledSummary">استخدم خلفيات سوداء نقية عندما يكون التطبيق داكناً.</string>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  <string name="textTransparency100">معتم</string>
   <string name="textSettingsScrob">مزامنة Scrob</string>
   <string name="textSettingsScrobTitle">بيانات اعتماد Scrob</string>
   <string name="textSettingsScrobDescription">مزامنة مع مثيل Scrob المستضاف ذاتياً</string>

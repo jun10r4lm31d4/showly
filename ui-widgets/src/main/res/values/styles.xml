@@ -13,6 +13,7 @@
     <item name="colorPlaceholderIcon">#6A6A6A</item>
     <item name="colorPlaceholderStroke">#6A6A6A</item>
     <item name="colorAccent">#F44336</item>
+    <item name="colorAccentText">#F44336</item>
     <item name="colorBadgeBackground">@color/colorGrayDark</item>
   </style>
 
@@ -27,6 +28,7 @@
     <item name="colorPlaceholderIcon">#4B6383</item>
     <item name="colorPlaceholderStroke">#4B6383</item>
     <item name="colorAccent">#4B6383</item>
+    <item name="colorAccentText">#4B6383</item>
     <item name="colorBadgeBackground">#E1E6EC</item>
   </style>
 

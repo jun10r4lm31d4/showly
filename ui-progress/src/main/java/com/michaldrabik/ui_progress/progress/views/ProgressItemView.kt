@@ -145,7 +145,7 @@ class ProgressItemView : ShowView<ProgressListItem.Episode> {
         RATING -> {
           progressItemRating.visibleIf(!isNew && !isUpcoming)
           progressItemRatingStar.visibleIf(!isNew && !isUpcoming)
-          progressItemRatingStar.imageTintList = context.colorStateListFromAttr(android.R.attr.colorAccent)
+          progressItemRatingStar.imageTintList = context.colorStateListFromAttr(androidx.appcompat.R.attr.colorAccent)
           val rating = String.format(ENGLISH, "%.1f", episodeItem.show.rating)
           if (item.spoilers?.isMyShowsRatingsHidden == true) {
             progressItemRating.tag = rating

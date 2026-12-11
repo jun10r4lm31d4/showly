@@ -146,11 +146,20 @@
   <string name="textLanguageGerman" translatable="false">Deutsch</string>
   <string name="textLanguageRussian" translatable="false">Pусский</string>
   <string name="textLanguageFinnish" translatable="false">Suomi</string>
+
+  <string name="textThemeDark">Dark</string>
+  <string name="textThemeLight">Light</string>
   <string name="textTransparency0" translatable="false">100%</string>
   <string name="textTransparency25" translatable="false">25%</string>
   <string name="textTransparency50" translatable="false">50%</string>
   <string name="textTransparency75" translatable="false">75%</string>
   <string name="textTransparency100">Opaque</string>
+  <string name="textThemeSystem">Follow system</string>
+  <string name="textSettingsDynamicColorsTitle">Dynamic colors</string>
+  <string name="textSettingsDynamicColorsSummary">Use colors from your wallpaper.</string>
+  <string name="textSettingsAmoledTitle">Pure black (AMOLED)</string>
+  <string name="textSettingsAmoledSummary">Use pure black backgrounds when the app is dark.</string>
+
   <string name="textSettingsScrob">Scrob Sync</string>
   <string name="textSettingsScrobTitle">Scrob credentials</string>
   <string name="textSettingsScrobDescription">Sync with your self-hosted Scrob instance</string>

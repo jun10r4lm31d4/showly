@@ -1,3 +1,1 @@
-* Refreshed bottom menu design
-* Stability fixes for widgets, sorting and app shortcuts
-* Dependencies and libraries updates
+* Implement dynamic theme for supported devices

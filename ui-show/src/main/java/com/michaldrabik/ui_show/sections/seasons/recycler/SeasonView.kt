@@ -69,7 +69,7 @@ class SeasonView : FrameLayout {
       }
 
       val color = context.colorFromAttr(
-        if (item.isWatched) android.R.attr.colorAccent else android.R.attr.textColorPrimary,
+        if (item.isWatched) androidx.appcompat.R.attr.colorAccent else android.R.attr.textColorPrimary,
       )
       seasonViewTitle.setTextColor(color)
       seasonViewProgressText.setTextColor(color)

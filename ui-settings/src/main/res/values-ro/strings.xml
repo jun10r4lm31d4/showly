@@ -91,26 +91,15 @@
   <string name="textNextEpisodeOldest">Cel mai vechi episod nevizionat</string>
   <string name="textDateSelectionAsk">Întreabă întotdeauna</string>
   <string name="textDateSelectionNow">Întotdeauna \"Acum\"</string>
+    <string name="textThemeSystem">Urmează sistemul</string>
+    <string name="textThemeLight">Luminos</string>
+    <string name="textTransparency100">Opac</string>
+    <string name="textThemeDark">Întunecat</string>
+    <string name="textSettingsDynamicColorsTitle">Culori dinamice</string>
+    <string name="textSettingsDynamicColorsSummary">Folosește culorile din fundal.</string>
+    <string name="textSettingsAmoledTitle">Negru pur (AMOLED)</string>
+    <string name="textSettingsAmoledSummary">Folosește fundaluri complet negre când aplicația este întunecată.</string>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  <string name="textTransparency100">Opac</string>
   <string name="textSettingsScrob">Sincronizare Scrob</string>
   <string name="textSettingsScrobTitle">Date de autentificare Scrob</string>
   <string name="textSettingsScrobDescription">Sincronizează cu propria instanță Scrob</string>
