@@ -91,26 +91,15 @@
   <string name="textNextEpisodeOldest">En eski izlenmemiş bölüm</string>
   <string name="textDateSelectionAsk">Her zaman sor</string>
   <string name="textDateSelectionNow">Her zaman \"Şimdi\"</string>
+  <string name="textThemeSystem">Sistemi izle</string>
+  <string name="textThemeLight">Açık</string>
+  <string name="textTransparency100">Mat</string>
+  <string name="textThemeDark">Karanlık</string>
+  <string name="textSettingsDynamicColorsTitle">Dinamik renkler</string>
+  <string name="textSettingsDynamicColorsSummary">Duvar kağıdındaki renkleri kullan.</string>
+  <string name="textSettingsAmoledTitle">Saf siyah (AMOLED)</string>
+  <string name="textSettingsAmoledSummary">Uygulama koyu olduğunda saf siyah arka plan kullan.</string>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  <string name="textTransparency100">Opak</string>
   <string name="textSettingsScrob">Scrob Senkronizasyonu</string>
   <string name="textSettingsScrobTitle">Scrob kimlik bilgileri</string>
   <string name="textSettingsScrobDescription">Kendi barındırdığınız Scrob örneğiyle senkronize edin</string>

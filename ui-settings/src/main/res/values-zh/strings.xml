@@ -91,26 +91,15 @@
   <string name="textNextEpisodeOldest">最早未观看剧集</string>
   <string name="textDateSelectionAsk">总是询问</string>
   <string name="textDateSelectionNow">总是“现在”</string>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  <string name="textThemeSystem">跟随系统</string>
+  <string name="textThemeLight">浅色</string>
   <string name="textTransparency100">不透明</string>
+  <string name="textThemeDark">暗色</string>
+  <string name="textSettingsDynamicColorsTitle">动态颜色</string>
+  <string name="textSettingsDynamicColorsSummary">使用壁纸中的颜色。</string>
+  <string name="textSettingsAmoledTitle">纯黑 (AMOLED)</string>
+  <string name="textSettingsAmoledSummary">应用处于深色模式时使用纯黑背景。</string>
+
   <string name="textSettingsScrob">Scrob 同步</string>
   <string name="textSettingsScrobTitle">Scrob 凭据</string>
   <string name="textSettingsScrobDescription">与您的自托管 Scrob 实例同步</string>

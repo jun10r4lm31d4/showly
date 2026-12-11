@@ -18,6 +18,14 @@ import com.michaldrabik.ui_widgets.search.SearchWidgetProvider
 
 abstract class BaseActivity : AppCompatActivity() {
 
+  override fun onCreate(savedInstanceState: Bundle?) {
+    // Applies the dynamic colours and AMOLED overlays before anything inflates
+    // against the theme. Doing it here rather than per Activity keeps every
+    // screen on the same overlays.
+    ThemeApplier.applyOverlays(this)
+    super.onCreate(savedInstanceState)
+  }
+
   private val actionKeys = arrayOf(
     FcmExtra.SHOW_ID.key,
     EXTRA_SHOW_ID,

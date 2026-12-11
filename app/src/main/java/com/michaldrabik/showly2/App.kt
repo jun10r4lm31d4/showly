@@ -9,8 +9,10 @@ import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
 import com.jakewharton.processphoenix.ProcessPhoenix
 import com.michaldrabik.repository.settings.SettingsRepository
+import com.michaldrabik.showly2.ui.ThemeApplier
 import com.michaldrabik.ui_base.common.AppScopeProvider
 import com.michaldrabik.ui_base.common.WidgetsProvider
+import com.michaldrabik.ui_base.fcm.NotificationChannel as AppNotificationChannel
 import com.michaldrabik.ui_base.utilities.extensions.notificationManager
 import com.michaldrabik.ui_model.Settings
 import com.michaldrabik.ui_widgets.calendar.CalendarWidgetProvider
@@ -18,12 +20,11 @@ import com.michaldrabik.ui_widgets.calendar_movies.CalendarMoviesWidgetProvider
 import com.michaldrabik.ui_widgets.progress.ProgressWidgetProvider
 import com.michaldrabik.ui_widgets.progress_movies.ProgressMoviesWidgetProvider
 import dagger.hilt.android.HiltAndroidApp
+import javax.inject.Inject
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import timber.log.Timber
-import javax.inject.Inject
-import com.michaldrabik.ui_base.fcm.NotificationChannel as AppNotificationChannel
 
 @HiltAndroidApp
 class App :
@@ -44,11 +45,6 @@ class App :
       .build()
 
   override fun onCreate() {
-    fun setupTheme() {
-      val theme = settingsRepository.theme
-      AppCompatDelegate.setDefaultNightMode(theme.code)
-    }
-
     fun setupSettings() =
       runBlocking {
         if (!settingsRepository.isInitialized()) {
@@ -105,13 +101,12 @@ class App :
 
     if (ProcessPhoenix.isPhoenixProcess(this)) return
 
-    setupTheme()
-
     if (BuildConfig.DEBUG) {
       Timber.plant(Timber.DebugTree())
     }
 
     setupSettings()
+    ThemeApplier.applyNightMode(settingsRepository)
     setupStrictMode()
     setupNotificationChannels()
   }

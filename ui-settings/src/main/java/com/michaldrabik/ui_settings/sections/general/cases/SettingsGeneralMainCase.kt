@@ -2,7 +2,6 @@ package com.michaldrabik.ui_settings.sections.general.cases
 
 import android.content.Context
 import android.os.Build
-import android.os.Build.VERSION_CODES.TIRAMISU
 import androidx.appcompat.app.AppCompatDelegate
 import com.michaldrabik.common.Config
 import com.michaldrabik.common.Mode
@@ -12,14 +11,14 @@ import com.michaldrabik.ui_base.common.AppCountry
 import com.michaldrabik.ui_base.common.WidgetsProvider
 import com.michaldrabik.ui_base.dates.AppDateFormat
 import com.michaldrabik.ui_base.notifications.AnnouncementManager
-import com.michaldrabik.ui_model.AppTheme
 import com.michaldrabik.ui_model.ProgressDateSelectionType
 import com.michaldrabik.ui_model.ProgressNextEpisodeType
 import com.michaldrabik.ui_model.Settings
 import com.michaldrabik.ui_settings.helpers.AppLanguage
+import com.michaldrabik.ui_settings.helpers.AppTheme
 import dagger.hilt.android.scopes.ViewModelScoped
-import kotlinx.coroutines.withContext
 import javax.inject.Inject
+import kotlinx.coroutines.withContext
 
 @ViewModelScoped
 class SettingsGeneralMainCase @Inject constructor(
@@ -72,7 +71,7 @@ class SettingsGeneralMainCase @Inject constructor(
   }
 
   suspend fun getLanguage(): AppLanguage {
-    if (Build.VERSION.SDK_INT >= TIRAMISU) {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
       val locales = AppCompatDelegate.getApplicationLocales()
       if (!locales.isEmpty) {
         val locale = locales.get(0)!!.language
@@ -95,6 +94,24 @@ class SettingsGeneralMainCase @Inject constructor(
       clearUnusedTranslations(unused)
       clearLanguageLogs()
     }
+  }
+
+  fun getTheme() = AppTheme.fromId(settingsRepository.themeId)
+
+  fun isDynamicColors() = settingsRepository.isDynamicColors
+
+  fun setDynamicColors(enabled: Boolean) {
+    settingsRepository.isDynamicColors = enabled
+  }
+
+  fun isAmoled() = settingsRepository.isAmoled
+
+  fun setAmoled(enabled: Boolean) {
+    settingsRepository.isAmoled = enabled
+  }
+
+  fun setTheme(theme: AppTheme) {
+    settingsRepository.themeId = theme.id
   }
 
   fun getCountry() = AppCountry.fromCode(settingsRepository.country)
@@ -142,11 +159,4 @@ class SettingsGeneralMainCase @Inject constructor(
   }
 
   fun getTabletsColumns(): Int = settingsRepository.viewMode.tabletGridSpanSize
-
-  fun getTheme(): AppTheme = settingsRepository.theme
-
-  fun setTheme(theme: AppTheme) {
-    settingsRepository.theme = theme
-    AppCompatDelegate.setDefaultNightMode(theme.code)
-  }
 }

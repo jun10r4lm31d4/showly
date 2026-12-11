@@ -91,26 +91,15 @@
   <string name="textNextEpisodeOldest">Самая старая непросмотренная серия</string>
   <string name="textDateSelectionAsk">Всегда спрашивать</string>
   <string name="textDateSelectionNow">Всегда \"Сейчас\"</string>
+  <string name="textThemeSystem">Как в системе</string>
+  <string name="textThemeLight">Светлая</string>
+  <string name="textTransparency100">Непрозрачная</string>
+  <string name="textThemeDark">Темная</string>
+  <string name="textSettingsDynamicColorsTitle">Динамические цвета</string>
+  <string name="textSettingsDynamicColorsSummary">Использовать цвета обоев.</string>
+  <string name="textSettingsAmoledTitle">Чистый чёрный (AMOLED)</string>
+  <string name="textSettingsAmoledSummary">Использовать чисто чёрный фон, когда приложение тёмное.</string>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  <string name="textTransparency100">Непрозрачный</string>
   <string name="textSettingsScrob">Синхронизация Scrob</string>
   <string name="textSettingsScrobTitle">Учетные данные Scrob</string>
   <string name="textSettingsScrobDescription">Синхронизация с вашим собственным сервером Scrob</string>

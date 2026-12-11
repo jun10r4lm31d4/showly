@@ -91,26 +91,15 @@
   <string name="textNextEpisodeOldest">Älteste ungesehene Episode</string>
   <string name="textDateSelectionAsk">Immer fragen</string>
   <string name="textDateSelectionNow">Immer \"Jetzt\"</string>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  <string name="textThemeSystem">Systemeinstellung folgen</string>
+  <string name="textThemeLight">Hell</string>
   <string name="textTransparency100">Undurchsichtig</string>
+  <string name="textThemeDark">Dunkel</string>
+  <string name="textSettingsDynamicColorsTitle">Dynamische Farben</string>
+  <string name="textSettingsDynamicColorsSummary">Farben aus dem Hintergrundbild verwenden.</string>
+  <string name="textSettingsAmoledTitle">Reines Schwarz (AMOLED)</string>
+  <string name="textSettingsAmoledSummary">Reinschwarze Hintergründe verwenden, wenn die App dunkel ist.</string>
+
   <string name="textSettingsScrob">Scrob Sync</string>
   <string name="textSettingsScrobTitle">Scrob-Anmeldedaten</string>
   <string name="textSettingsScrobDescription">Mit deiner selbstgehosteten Scrob-Instanz synchronisieren</string>

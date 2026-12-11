@@ -9,18 +9,28 @@
     <item name="colorPrimary">@color/colorPrimary</item>
     <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
     <item name="colorAccent">@color/colorAccent</item>
+    <item name="colorAccentTrack">@color/themeAccentTrack</item>
+    <item name="colorAccentControl">@color/colorAccent</item>
+    <item name="colorAccentText">@color/themeAccentText</item>
+    <item name="colorTabIndicator">@color/colorAccent</item>
+    <item name="colorButtonDisabled">@color/themeDisabled</item>
+    <item name="colorIconPrimary">?android:textColorPrimary</item>
+    <item name="colorAppBackground">@color/themeBackground</item>
+    <item name="colorSearchViewStroke">@color/themeSearchStroke</item>
+    <item name="colorInverseSurface">@color/themeInverseSurface</item>
+    <item name="textColorInverseSurface">@color/themeOnInverseSurface</item>
 
     <item name="android:textColorPrimary">@color/colorWhite</item>
     <item name="android:textColorSecondary">@color/colorGrayLight</item>
     <item name="textColorOnSurface">@color/colorWhite</item>
     <item name="textColorGridTitle">@color/colorWhite</item>
-    <item name="textColorTab">#A1A1A1</item>
+    <item name="textColorTab">@color/themeTextTertiary</item>
     <item name="textColorTabSelected">@color/colorWhite</item>
     <item name="textColorChip">?android:textColorPrimary</item>
-    <item name="textColorChipSelected">@color/colorAccent</item>
+    <item name="textColorChipSelected">?attr/colorAccentText</item>
     <item name="colorBackgroundChipSelected">@color/colorBackground</item>
     <item name="colorBackgroundChipSelectedLight">?colorSearchViewBackground</item>
-    <item name="colorProgressTrack">#3C3C3C</item>
+    <item name="colorProgressTrack">@color/themeProgressTrack</item>
 
     <item name="colorInfoSnackbar">@color/colorWhite</item>
     <item name="textColorInfoSnackbar">@color/colorBlack</item>
@@ -28,10 +38,10 @@
     <item name="textColorErrorSnackbar">@color/colorWhite</item>
 
     <item name="colorBottomMenuBackground">@color/colorPrimary</item>
-    <item name="colorBottomMenuItem">#838383</item>
+    <item name="colorBottomMenuItem">@color/themeMenuItem</item>
     <item name="colorBottomMenuItemChecked">@color/colorWhite</item>
-    <item name="colorBottomMenuSeparator">#464646</item>
-    <item name="colorBottomMenuIndicator">#E6323339</item>
+    <item name="colorBottomMenuSeparator">@color/themeMenuSeparator</item>
+    <item name="colorBottomMenuIndicator">@color/themeNavIndicator</item>
 
     <item name="colorSearchViewBackground">@color/colorPrimary</item>
     <item name="colorSearchViewControl">@color/colorGrayLight</item>
@@ -39,13 +49,13 @@
     <item name="colorSearchLocalViewBackground">@color/colorGrayDark</item>
     <item name="colorSearchLocalViewControl">@color/colorGrayLight</item>
 
-    <item name="colorPlaceholderBackground">#222222</item>
-    <item name="colorPlaceholderStroke">#6A6A6A</item>
-    <item name="colorPlaceholderIcon">#6A6A6A</item>
+    <item name="colorPlaceholderBackground">@color/themePlaceholder</item>
+    <item name="colorPlaceholderStroke">@color/themePlaceholderInk</item>
+    <item name="colorPlaceholderIcon">@color/themePlaceholderInk</item>
 
     <item name="colorSeparator">@color/colorGrayDark</item>
-    <item name="colorChipButtonStroke">#66AAAAAA</item>
-    <item name="colorCardBackground">#282828</item>
+    <item name="colorChipButtonStroke">@color/themeStroke</item>
+    <item name="colorCardBackground">@color/themeCard</item>
     <item name="colorBadgeBackground">@color/colorGrayDark</item>
     <item name="colorSheetBackground">@color/colorPrimary</item>
     <item name="colorWidgetStatusBackground">@color/colorBlackTranslucent</item>
@@ -81,8 +91,8 @@
   </style>
 
   <style name="ProgressBar.Accent" parent="ProgressBar">
-    <item name="android:indeterminateTint">@color/colorAccent</item>
-    <item name="colorAccent">@color/colorAccent</item>
+    <item name="android:indeterminateTint">?attr/colorAccent</item>
+    <item name="colorAccent">?attr/colorAccent</item>
   </style>
 
   <style name="ContentProgressBar" parent="Widget.AppCompat.ProgressBar">
@@ -95,8 +105,8 @@
   </style>
 
   <style name="ContentProgressBar.Accent" parent="ContentProgressBar">
-    <item name="colorAccent">@color/colorAccent</item>
-    <item name="android:indeterminateTint">@color/colorAccent</item>
+    <item name="colorAccent">?attr/colorAccent</item>
+    <item name="android:indeterminateTint">?attr/colorAccent</item>
   </style>
 
   <!-- Scrollbars -->
@@ -112,13 +122,13 @@
   <!-- Dialogs -->
 
   <style name="AlertDialog" parent="@style/Theme.Material3.DayNight.Dialog">
-    <item name="colorAccent">@color/colorAccent</item>
-    <item name="colorPrimary">@color/colorAccent</item>
+    <item name="colorAccent">?attr/colorAccentControl</item>
+    <item name="colorPrimary">?attr/colorAccentControl</item>
     <item name="buttonBarNegativeButtonStyle">@style/AlertDialog.NegativeButton</item>
   </style>
 
   <style name="AlertDialog.NegativeButton" parent="Widget.Material3.Button.TextButton.Dialog">
-    <item name="android:textColor">@color/colorGrayLight</item>
+    <item name="android:textColor">?android:attr/textColorSecondary</item>
     <item name="cornerRadius">100dp</item>
   </style>
 
@@ -145,7 +155,7 @@
 
     <style name="ScrollableTabsStyle" parent="Widget.Design.TabLayout">
     <item name="tabMode">scrollable</item>
-    <item name="tabIndicatorColor">@color/colorAccent</item>
+    <item name="tabIndicatorColor">?attr/colorTabIndicator</item>
     <item name="tabPaddingStart">8dp</item>
     <item name="tabPaddingEnd">8dp</item>
     <item name="tabTextAppearance">@style/ScrollableTabTextStyle</item>
@@ -167,7 +177,7 @@
     <item name="tabMinWidth">0dp</item>
     <item name="tabPaddingStart">8dp</item>
     <item name="tabPaddingEnd">8dp</item>
-    <item name="tabIndicatorColor">@color/colorAccent</item>
+    <item name="tabIndicatorColor">?attr/colorTabIndicator</item>
     <item name="tabTextAppearance">@style/ScrollableTabEpisodeTextStyle</item>
     <item name="tabSelectedTextColor">?attr/textColorTabSelected</item>
     <item name="tabIndicatorFullWidth">false</item>
@@ -190,7 +200,7 @@
     <item name="android:layout_marginTop">-2dp</item>
     <item name="android:visibility">gone</item>
     <item name="android:elevation">@dimen/elevationSmall</item>
-    <item name="android:tint">@color/colorAccent</item>
+    <item name="android:tint">?attr/colorAccent</item>
   </style>
 
   <style name="Badge.Watchlist" parent="Badge">
@@ -204,7 +214,7 @@
     <item name="android:gravity">start|center_vertical</item>
     <item name="android:maxLines">1</item>
     <item name="android:textAlignment">viewStart</item>
-    <item name="android:textColor">?attr/colorAccent</item>
+    <item name="android:textColor">?attr/colorAccentText</item>
     <item name="android:textSize">12sp</item>
   </style>
 
@@ -266,6 +276,25 @@
     <item name="android:letterSpacing">0.05</item>
   </style>
 
+  <!--
+    The primary call to action: a filled accent button. Shared by the welcome
+    steps and every modal's confirm, so the action looks the same everywhere -
+    define it here rather than tinting a button inline.
+  -->
+  <style name="PrimaryMaterialButton" parent="RoundMaterialButton">
+    <item name="android:textColor">@color/selector_button_text</item>
+    <item name="backgroundTint">@color/selector_primary_button_background</item>
+  </style>
+
+  <!--
+    The same button in grey, for an action that belongs next to the confirm
+    without competing with it - the WebDAV "Test connection" is the one so far.
+  -->
+  <style name="SecondaryMaterialButton" parent="RoundMaterialButton">
+    <item name="android:textColor">@color/selector_button_text</item>
+    <item name="backgroundTint">@color/selector_secondary_button_background</item>
+  </style>
+
   <style name="RoundTextButton" parent="Widget.Material3.Button.TextButton">
     <item name="cornerRadius">100dp</item>
     <item name="android:textAllCaps">true</item>
@@ -300,8 +329,8 @@
   </style>
 
   <style name="ShowlySwitch.Overlay" parent="">
-    <item name="colorPrimary">@color/colorAccent</item>
-    <item name="colorPrimaryContainer">#4DF44336</item>
+    <item name="colorPrimary">?attr/colorAccent</item>
+    <item name="colorPrimaryContainer">?attr/colorAccentTrack</item>
   </style>
 
   <style name="ShowlyChip" parent="Widget.Material3.Chip.Suggestion">
@@ -377,7 +406,7 @@
   </style>
 
   <style name="ShowlyTimePicker.Clock" parent="Widget.MaterialComponents.TimePicker.Clock">
-    <item name="clockHandColor">?colorAccent</item>
+    <item name="clockHandColor">?attr/colorAccent</item>
   </style>
 
   <style name="ShowlyTimePicker.Chip" parent="Widget.MaterialComponents.TimePicker.Display">

@@ -94,7 +94,7 @@
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:maxLines="1"
-            android:textColor="?attr/colorAccent"
+            android:textColor="?attr/colorAccentText"
             app:layout_constraintBottom_toBottomOf="@id/settingsScrobWatchlist"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@id/settingsScrobWatchlist"

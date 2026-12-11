@@ -16,6 +16,7 @@ import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions
 import com.michaldrabik.common.Config.IMAGE_FADE_DURATION_MS
 import com.michaldrabik.common.Config.SPOILERS_HIDE_SYMBOL
 import com.michaldrabik.common.Config.SPOILERS_REGEX
+import com.michaldrabik.ui_base.utilities.extensions.colorFromAttr
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
 import com.michaldrabik.ui_base.utilities.extensions.fadeIn
 import com.michaldrabik.ui_base.utilities.extensions.invisible
@@ -47,7 +48,7 @@ class MovieDetailsCollectionItemView : FrameLayout {
   private val centerCropTransformation by lazy { CenterCrop() }
   private val cornersTransformation by lazy { RoundedCorners(cornerRadius) }
 
-  private val colorAccent by lazy { ContextCompat.getColor(context, com.michaldrabik.ui_base.R.color.colorAccent) }
+  private val colorAccent by lazy { context.colorFromAttr(androidx.appcompat.R.attr.colorAccent) }
   private val colorGray by lazy { ContextCompat.getColor(context, com.michaldrabik.ui_base.R.color.colorGrayLight) }
 
   private lateinit var item: MovieDetailsCollectionItem

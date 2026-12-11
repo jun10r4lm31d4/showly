@@ -13,6 +13,7 @@ import com.michaldrabik.ui_base.BaseBottomSheetFragment
 import com.michaldrabik.ui_base.R
 import com.michaldrabik.ui_base.databinding.ViewContextMenuBinding
 import com.michaldrabik.ui_base.utilities.events.MessageEvent
+import com.michaldrabik.ui_base.utilities.extensions.colorFromAttr
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
 import com.michaldrabik.ui_base.utilities.extensions.gone
 import com.michaldrabik.ui_base.utilities.extensions.onClick
@@ -63,7 +64,7 @@ abstract class ContextMenuBottomSheet : BaseBottomSheetFragment(R.layout.view_co
     GranularRoundedCorners(cornerBigRadius, cornerRadius, cornerRadius, cornerRadius)
   }
 
-  protected val colorAccent by lazy { ContextCompat.getColor(requireContext(), R.color.colorAccent) }
+  protected val colorAccent by lazy { requireContext().colorFromAttr(androidx.appcompat.R.attr.colorAccent) }
   protected val colorGray by lazy { ContextCompat.getColor(requireContext(), R.color.colorGrayLight) }
 
   protected abstract fun openDetails()

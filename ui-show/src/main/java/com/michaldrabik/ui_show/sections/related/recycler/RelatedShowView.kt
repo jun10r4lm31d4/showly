@@ -10,6 +10,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.widget.ImageViewCompat
 import com.bumptech.glide.Glide
 import com.michaldrabik.ui_base.common.views.ShowView
+import com.michaldrabik.ui_base.utilities.extensions.colorFromAttr
 import com.michaldrabik.ui_base.utilities.extensions.gone
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.onLongClick
@@ -34,7 +35,7 @@ class RelatedShowView : ShowView<RelatedListItem> {
     onLongClick { itemLongClickListener?.invoke(item) }
   }
 
-  private val colorAccent by lazy { ContextCompat.getColor(context, com.michaldrabik.ui_base.R.color.colorAccent) }
+  private val colorAccent by lazy { context.colorFromAttr(androidx.appcompat.R.attr.colorAccent) }
   private val colorGray by lazy { ContextCompat.getColor(context, com.michaldrabik.ui_base.R.color.colorGrayLight) }
 
   override val imageView: ImageView = binding.relatedImage

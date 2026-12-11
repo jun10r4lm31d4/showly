@@ -91,26 +91,15 @@
   <string name="textNextEpisodeOldest">Plus ancien épisode non vu</string>
   <string name="textDateSelectionAsk">Toujours demander</string>
   <string name="textDateSelectionNow">Toujours \"Maintenant\"</string>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  <string name="textThemeSystem">Suivre le système</string>
+  <string name="textThemeLight">Clair</string>
   <string name="textTransparency100">Opaque</string>
+  <string name="textThemeDark">Sombre</string>
+  <string name="textSettingsDynamicColorsTitle">Couleurs dynamiques</string>
+  <string name="textSettingsDynamicColorsSummary">Utiliser les couleurs du fond d\'écran.</string>
+  <string name="textSettingsAmoledTitle">Noir pur (AMOLED)</string>
+  <string name="textSettingsAmoledSummary">Utiliser des fonds noirs purs quand l\'application est sombre.</string>
+
   <string name="textSettingsScrob">Scrob Sync</string>
   <string name="textSettingsScrobTitle">Identifiants Scrob</string>
   <string name="textSettingsScrobDescription">Synchronisez avec votre instance Scrob auto-hébergée</string>

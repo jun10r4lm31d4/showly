@@ -8,13 +8,14 @@ import androidx.lifecycle.viewModelScope
 import com.michaldrabik.common.Config
 import com.michaldrabik.ui_base.common.AppCountry
 import com.michaldrabik.ui_base.dates.AppDateFormat
+import com.michaldrabik.ui_base.utilities.events.Event
 import com.michaldrabik.ui_base.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
 import com.michaldrabik.ui_base.utilities.extensions.combine
-import com.michaldrabik.ui_model.AppTheme
 import com.michaldrabik.ui_model.ProgressDateSelectionType
 import com.michaldrabik.ui_model.ProgressNextEpisodeType
 import com.michaldrabik.ui_model.Settings
 import com.michaldrabik.ui_settings.helpers.AppLanguage
+import com.michaldrabik.ui_settings.helpers.AppTheme
 import com.michaldrabik.ui_settings.sections.general.cases.SettingsGeneralMainCase
 import com.michaldrabik.ui_settings.sections.general.cases.SettingsGeneralStreamingsCase
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -37,12 +38,15 @@ class SettingsGeneralViewModel @Inject constructor(
   private val dateFormatState = MutableStateFlow<AppDateFormat?>(null)
   private val moviesEnabledState = MutableStateFlow(true)
   private val streamingsEnabledState = MutableStateFlow(true)
+  private val themeState = MutableStateFlow(AppTheme.DARK)
+  private val dynamicColorsState = MutableStateFlow(false)
+  private val amoledState = MutableStateFlow(false)
+  private val recreateActivityState = MutableStateFlow<Event<Boolean>?>(null)
   private val restartAppState = MutableStateFlow(false)
   private val progressTypeState = MutableStateFlow<ProgressNextEpisodeType?>(null)
   private val progressDateSelectionState = MutableStateFlow<ProgressDateSelectionType?>(null)
   private val progressUpcomingDaysState = MutableStateFlow<Long?>(null)
   private val tabletsColumnsState = MutableStateFlow(Config.DEFAULT_LISTS_GRID_SPAN)
-  private val themeState = MutableStateFlow(AppTheme.SYSTEM)
 
   fun loadSettings() {
     viewModelScope.launch {
@@ -53,6 +57,9 @@ class SettingsGeneralViewModel @Inject constructor(
   private suspend fun refreshSettings(restartApp: Boolean = false) {
     settingsState.value = mainCase.getSettings()
     languageState.value = mainCase.getLanguage()
+    themeState.value = mainCase.getTheme()
+    dynamicColorsState.value = mainCase.isDynamicColors()
+    amoledState.value = mainCase.isAmoled()
     countryState.value = mainCase.getCountry()
     dateFormatState.value = mainCase.getDateFormat()
     moviesEnabledState.value = mainCase.isMoviesEnabled()
@@ -61,7 +68,6 @@ class SettingsGeneralViewModel @Inject constructor(
     progressDateSelectionState.value = mainCase.getDateSelectionType()
     progressUpcomingDaysState.value = mainCase.getProgressUpcomingDays()
     tabletsColumnsState.value = mainCase.getTabletsColumns()
-    themeState.value = mainCase.getTheme()
     restartAppState.value = restartApp
   }
 
@@ -99,6 +105,33 @@ class SettingsGeneralViewModel @Inject constructor(
       mainCase.setLanguage(language)
       val locales = LocaleListCompat.forLanguageTags(language.code)
       AppCompatDelegate.setApplicationLocales(locales)
+    }
+  }
+
+  fun setTheme(theme: AppTheme) {
+    viewModelScope.launch {
+      mainCase.setTheme(theme)
+      // The night mode goes on here rather than in BaseActivity so that the Activity being built next already has it, and AppCompat has no reason to re-apply its theme mid-creation and flatten the overlays.
+      AppCompatDelegate.setDefaultNightMode(theme.nightMode)
+      // Asked for unconditionally: AppCompat only recreates when the resolved configuration changes, so dark to follow-system on an already dark phone would otherwise change nothing.
+      recreateActivityState.value = Event(true)
+      refreshSettings()
+    }
+  }
+
+  fun setDynamicColors(enabled: Boolean) {
+    viewModelScope.launch {
+      mainCase.setDynamicColors(enabled)
+      recreateActivityState.value = Event(true)
+      refreshSettings()
+    }
+  }
+
+  fun setAmoled(enabled: Boolean) {
+    viewModelScope.launch {
+      mainCase.setAmoled(enabled)
+      recreateActivityState.value = Event(true)
+      refreshSettings()
     }
   }
 
@@ -148,15 +181,15 @@ class SettingsGeneralViewModel @Inject constructor(
     }
   }
 
-  fun setTheme(theme: AppTheme) {
-    viewModelScope.launch {
-      mainCase.setTheme(theme)
-      refreshSettings()
-    }
-  }
+  private val themeOptionsState = kotlinx.coroutines.flow.combine(
+    themeState,
+    dynamicColorsState,
+    amoledState,
+  ) { theme, dynamicColors, amoled -> Triple(theme, dynamicColors, amoled) }
 
   val uiState = combine(
     settingsState,
+    themeOptionsState,
     languageState,
     countryState,
     dateFormatState,
@@ -167,21 +200,24 @@ class SettingsGeneralViewModel @Inject constructor(
     progressUpcomingDaysState,
     tabletsColumnsState,
     progressDateSelectionState,
-    themeState,
-  ) { s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12 ->
+    recreateActivityState,
+  ) { s1, themeOptions, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13 ->
     SettingsGeneralUiState(
       settings = s1,
-      language = s2,
-      country = s3,
-      dateFormat = s4,
-      moviesEnabled = s5,
-      streamingsEnabled = s6,
-      progressNextType = s7,
-      restartApp = s8,
-      progressUpcomingDays = s9,
-      tabletColumns = s10,
-      progressDateSelectionType = s11,
-      theme = s12,
+      theme = themeOptions.first,
+      language = s3,
+      country = s4,
+      dateFormat = s5,
+      moviesEnabled = s6,
+      streamingsEnabled = s7,
+      progressNextType = s8,
+      restartApp = s9,
+      progressUpcomingDays = s10,
+      tabletColumns = s11,
+      progressDateSelectionType = s12,
+      dynamicColors = themeOptions.second,
+      amoled = themeOptions.third,
+      recreateActivity = s13,
     )
   }.stateIn(
     scope = viewModelScope,
