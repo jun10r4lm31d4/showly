@@ -1,6 +1,8 @@
+def semverExtension = rootProject.extensions.getByName("semver")
+
 ext.versions = [
-    versionCode : semver.versionValue.with { major * 1000000 + minor * 1000 + patch },
-    versionName: semver.version,
+    versionCode : semverExtension.versionValue.with { major * 1000000 + minor * 1000 + patch },
+    versionName: semverExtension.version,
 
     minSdk      : 24,
     compileSdk  : 37,

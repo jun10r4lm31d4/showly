@@ -19,7 +19,7 @@
   <string name="textSeason">Kausi %1$d</string>
   <string name="textSpecials">Erityisjaksot</string>
   <string name="textEpisode">Jakso %1$d</string>
-  <string name="textSeasonEpisode">K.%02d J.%02d</string>
+  <string name="textSeasonEpisode" formatted="false">K.%02d J.%02d</string>
   <string name="textSortBy">Lajittele:</string>
 
 

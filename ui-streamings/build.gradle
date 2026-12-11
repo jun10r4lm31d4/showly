@@ -9,7 +9,7 @@ android {
     }
   }
   compileOptions {
-    coreLibraryDesugaringEnabled true
+    coreLibraryDesugaringEnabled = true
     sourceCompatibility JavaVersion.VERSION_21
     targetCompatibility JavaVersion.VERSION_21
   }
@@ -24,7 +24,7 @@ android {
   }
 
   buildFeatures {
-    viewBinding true
+    viewBinding = true
   }
 
   buildTypes {
@@ -33,7 +33,7 @@ android {
     }
   }
 
-  namespace 'com.michaldrabik.ui_streamings'
+  namespace = 'com.michaldrabik.ui_streamings'
   lint {
     targetSdk 36
   }

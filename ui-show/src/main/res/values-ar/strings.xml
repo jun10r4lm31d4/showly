@@ -8,13 +8,13 @@
   <string name="textShowQuickProgressSubTitle">اختر آخر حلقة شاهدتها لتحديث تقدمك بسرعة.</string>
   <string name="textShowQuickProgressDone">تم تحديث تقدمك.</string>
   <string name="textEpisodeDate">حلقة %1$d | %2$s</string>
-  <string name="textEpisodeTitle"> م.%02d ح.%02d - \'%s\'</string>
+  <string name="textEpisodeTitle" formatted="false"> م.%02d ح.%02d - \'%s\'</string>
   <string name="textActorsEmpty">الممثلون غير متاحين</string>
   <string name="textSeasons">المواسم:</string>
   <string name="textSeasonsEmpty">المواسم غير متاحة.</string>
   <string name="textTrailer">الإعلان</string>
   <string name="textYouMayAlsoLike">قد يعجبك أيضاً</string>
-  <string name="textRuntimeLeftHours">متبقي حوالي %sh و %sm</string>
+  <string name="textRuntimeLeftHours" formatted="false">متبقي حوالي %sh و %sm</string>
   <string name="textRuntimeLeftMinutes">متبقي حوالي %sm</string>
   <string name="textShowManageLists">إدارة القوائم</string>
   <string name="textShowManageListsCount">إدارة القوائم (%d)</string>

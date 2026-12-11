@@ -8,7 +8,7 @@
   <string name="textMovieRate">Rate</string>
   <string name="textMovieYouMayAlsoLike">You may also like</string>
   <string name="textMovieCollections">Collections</string>
-  <string name="textMovieExtraInfo" translatable="false">%s %s | %s %s | %s</string>
+  <string name="textMovieExtraInfo" translatable="false" formatted="false">%s %s | %s %s | %s</string>
   <string name="textMovieManageLists">Manage Lists</string>
   <string name="textMovieManageListsCount">Manage Lists (%d)</string>
 </resources>
