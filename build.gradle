@@ -28,8 +28,14 @@ apply from: "./versions.gradle"
 allprojects {
   apply plugin: "com.google.devtools.ksp"
 
-  plugins.withId("org.jetbrains.kotlin.android") {
-    kotlin.compilerOptions.moduleName = project.name.replace("-", "_")
+  afterEvaluate {
+    if (extensions.findByName("kotlin") != null) {
+      kotlin {
+        compilerOptions {
+          moduleName = project.name.replace("-", "_")
+        }
+      }
+    }
   }
 
   repositories {

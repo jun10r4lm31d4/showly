@@ -1,6 +1,5 @@
 plugins {
   id 'com.android.application'
-  id 'kotlin-android'
   id 'com.google.devtools.ksp'
   id 'dagger.hilt.android.plugin'
 }
@@ -8,11 +7,16 @@ plugins {
 apply from: '../versions.gradle'
 
 android {
-  kotlinOptions { jvmTarget = "21" }
   compileOptions {
     coreLibraryDesugaringEnabled true
     sourceCompatibility JavaVersion.VERSION_21
     targetCompatibility JavaVersion.VERSION_21
+  }
+
+  kotlin {
+    compilerOptions {
+      jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21
+    }
   }
 
   buildFeatures {
