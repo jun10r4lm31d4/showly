@@ -6,7 +6,7 @@ import android.os.Bundle
 import android.os.Parcelable
 import android.view.View
 import androidx.core.net.toUri
-import androidx.core.os.bundleOf
+import com.michaldrabik.ui_base.utilities.extensions.bundleOf
 import com.michaldrabik.ui_base.BaseBottomSheetFragment
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.openWebUrl

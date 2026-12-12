@@ -48,6 +48,7 @@ import com.michaldrabik.ui_my_movies.main.FollowedMoviesViewModel
 import com.michaldrabik.ui_navigation.java.NavigationArgs
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
+import com.michaldrabik.ui_base.utilities.extensions.requireSerializable
 
 @AndroidEntryPoint
 class HiddenFragment :
@@ -136,7 +137,7 @@ class HiddenFragment :
             gridSpanSize = tabletGridSpanSize,
           )
           adapter?.listViewMode = it
-          binding.hiddenMoviesRecycler?.let { recycler ->
+          binding.hiddenMoviesRecycler.let { recycler ->
             recycler.layoutManager = layoutManager
             recycler.adapter = adapter
           }
@@ -177,8 +178,8 @@ class HiddenFragment :
     val args = SortOrderBottomSheet.createBundle(options, order, type)
 
     requireParentFragment().setFragmentResultListener(NavigationArgs.REQUEST_SORT_ORDER) { _, bundle ->
-      val sortOrder = bundle.getSerializable(NavigationArgs.ARG_SELECTED_SORT_ORDER) as SortOrder
-      val sortType = bundle.getSerializable(NavigationArgs.ARG_SELECTED_SORT_TYPE) as SortType
+      val sortOrder = bundle.requireSerializable<SortOrder>(NavigationArgs.ARG_SELECTED_SORT_ORDER)
+      val sortType = bundle.requireSerializable<SortType>(NavigationArgs.ARG_SELECTED_SORT_TYPE)
       viewModel.setSortOrder(sortOrder, sortType)
     }
 

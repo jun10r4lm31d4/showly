@@ -3,7 +3,7 @@ package com.michaldrabik.ui_base.common.sheets.context_menu.show
 import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.View
-import androidx.core.os.bundleOf
+import com.michaldrabik.ui_base.utilities.extensions.bundleOf
 import androidx.core.widget.ImageViewCompat
 import androidx.fragment.app.viewModels
 import com.michaldrabik.common.Config.SPOILERS_HIDE_SYMBOL
@@ -91,7 +91,7 @@ class ShowContextMenuBottomSheet : ContextMenuBottomSheet() {
         if (item.translation?.title.isNullOrBlank()) {
           item.show.title
         } else {
-          item.translation?.title
+          item.translation.title
         }
 
       renderItemDescription(item)
@@ -142,7 +142,7 @@ class ShowContextMenuBottomSheet : ContextMenuBottomSheet() {
         if (item.translation?.overview.isNullOrBlank()) {
           item.show.overview
         } else {
-          item.translation?.overview
+          item.translation.overview
         }
 
       val isMyShowHidden = item.spoilers.isMyShowsHidden && item.isMyShow

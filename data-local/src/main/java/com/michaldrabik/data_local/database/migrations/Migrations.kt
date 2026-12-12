@@ -13,46 +13,46 @@ class Migrations(
 ) {
 
   private val migration2 = object : Migration(1, 2) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      database.execSQL("ALTER TABLE settings ADD COLUMN show_anticipated_shows INTEGER NOT NULL DEFAULT 1")
+    override fun migrate(db: SupportSQLiteDatabase) {
+      db.execSQL("ALTER TABLE settings ADD COLUMN show_anticipated_shows INTEGER NOT NULL DEFAULT 1")
     }
   }
 
   private val migration3 = object : Migration(2, 3) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      database.execSQL("ALTER TABLE actors ADD COLUMN id_imdb TEXT")
+    override fun migrate(db: SupportSQLiteDatabase) {
+      db.execSQL("ALTER TABLE actors ADD COLUMN id_imdb TEXT")
     }
   }
 
   private val migration4 = object : Migration(3, 4) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      database.execSQL("ALTER TABLE settings ADD COLUMN trakt_sync_schedule TEXT NOT NULL DEFAULT 'OFF'")
+    override fun migrate(db: SupportSQLiteDatabase) {
+      db.execSQL("ALTER TABLE settings ADD COLUMN trakt_sync_schedule TEXT NOT NULL DEFAULT 'OFF'")
     }
   }
 
   private val migration5 = object : Migration(4, 5) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      database.execSQL("ALTER TABLE settings ADD COLUMN my_shows_running_is_enabled INTEGER NOT NULL DEFAULT 1")
-      database.execSQL("ALTER TABLE settings ADD COLUMN my_shows_incoming_is_enabled INTEGER NOT NULL DEFAULT 1")
-      database.execSQL("ALTER TABLE settings ADD COLUMN my_shows_ended_is_enabled INTEGER NOT NULL DEFAULT 1")
-      database.execSQL("ALTER TABLE settings ADD COLUMN my_shows_recent_is_enabled INTEGER NOT NULL DEFAULT 1")
+    override fun migrate(db: SupportSQLiteDatabase) {
+      db.execSQL("ALTER TABLE settings ADD COLUMN my_shows_running_is_enabled INTEGER NOT NULL DEFAULT 1")
+      db.execSQL("ALTER TABLE settings ADD COLUMN my_shows_incoming_is_enabled INTEGER NOT NULL DEFAULT 1")
+      db.execSQL("ALTER TABLE settings ADD COLUMN my_shows_ended_is_enabled INTEGER NOT NULL DEFAULT 1")
+      db.execSQL("ALTER TABLE settings ADD COLUMN my_shows_recent_is_enabled INTEGER NOT NULL DEFAULT 1")
     }
   }
 
   private val migration6 = object : Migration(5, 6) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      database.execSQL("CREATE INDEX index_episodes_id_show_trakt ON episodes(id_show_trakt)")
-      database.execSQL("CREATE INDEX index_seasons_id_show_trakt ON seasons(id_show_trakt)")
+    override fun migrate(db: SupportSQLiteDatabase) {
+      db.execSQL("CREATE INDEX index_episodes_id_show_trakt ON episodes(id_show_trakt)")
+      db.execSQL("CREATE INDEX index_seasons_id_show_trakt ON seasons(id_show_trakt)")
     }
   }
 
   private val migration7 = object : Migration(6, 7) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      database.execSQL("ALTER TABLE settings ADD COLUMN discover_filter_genres TEXT NOT NULL DEFAULT ''")
-      database.execSQL("ALTER TABLE settings ADD COLUMN discover_filter_feed TEXT NOT NULL DEFAULT 'HOT'")
-      database.execSQL("ALTER TABLE settings ADD COLUMN trakt_quick_sync_enabled INTEGER NOT NULL DEFAULT 0")
+    override fun migrate(db: SupportSQLiteDatabase) {
+      db.execSQL("ALTER TABLE settings ADD COLUMN discover_filter_genres TEXT NOT NULL DEFAULT ''")
+      db.execSQL("ALTER TABLE settings ADD COLUMN discover_filter_feed TEXT NOT NULL DEFAULT 'HOT'")
+      db.execSQL("ALTER TABLE settings ADD COLUMN trakt_quick_sync_enabled INTEGER NOT NULL DEFAULT 0")
 
-      database.execSQL(
+      db.execSQL(
         "CREATE TABLE IF NOT EXISTS `trakt_sync_queue` (" +
           "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
           "`id_trakt` INTEGER NOT NULL, " +
@@ -64,20 +64,20 @@ class Migrations(
   }
 
   private val migration8 = object : Migration(7, 8) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      database.execSQL("ALTER TABLE settings ADD COLUMN watchlist_sort_by TEXT NOT NULL DEFAULT 'NAME'")
+    override fun migrate(db: SupportSQLiteDatabase) {
+      db.execSQL("ALTER TABLE settings ADD COLUMN watchlist_sort_by TEXT NOT NULL DEFAULT 'NAME'")
     }
   }
 
   private val migration9 = object : Migration(8, 9) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      database.execSQL("ALTER TABLE settings ADD COLUMN trakt_quick_remove_enabled INTEGER NOT NULL DEFAULT 0")
+    override fun migrate(db: SupportSQLiteDatabase) {
+      db.execSQL("ALTER TABLE settings ADD COLUMN trakt_quick_remove_enabled INTEGER NOT NULL DEFAULT 0")
     }
   }
 
   private val migration10 = object : Migration(9, 10) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      database.execSQL(
+    override fun migrate(db: SupportSQLiteDatabase) {
+      db.execSQL(
         "CREATE TABLE IF NOT EXISTS `shows_archive` (" +
           "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
           "`id_trakt` INTEGER NOT NULL, " +
@@ -85,44 +85,44 @@ class Migrations(
           "`updated_at` INTEGER NOT NULL, " +
           "FOREIGN KEY(`id_trakt`) REFERENCES `shows`(`id_trakt`) ON DELETE CASCADE)",
       )
-      database.execSQL("CREATE UNIQUE INDEX index_shows_archive_id_trakt ON shows_archive(id_trakt)")
-      database.execSQL("ALTER TABLE settings ADD COLUMN archive_shows_sort_by TEXT NOT NULL DEFAULT 'NAME'")
+      db.execSQL("CREATE UNIQUE INDEX index_shows_archive_id_trakt ON shows_archive(id_trakt)")
+      db.execSQL("ALTER TABLE settings ADD COLUMN archive_shows_sort_by TEXT NOT NULL DEFAULT 'NAME'")
     }
   }
 
   private val migration11 = object : Migration(10, 11) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      database.execSQL("ALTER TABLE settings ADD COLUMN archive_shows_include_statistics INTEGER NOT NULL DEFAULT 1")
+    override fun migrate(db: SupportSQLiteDatabase) {
+      db.execSQL("ALTER TABLE settings ADD COLUMN archive_shows_include_statistics INTEGER NOT NULL DEFAULT 1")
     }
   }
 
   private val migration12 = object : Migration(11, 12) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      database.execSQL("ALTER TABLE settings ADD COLUMN special_seasons_enabled INTEGER NOT NULL DEFAULT 0")
+    override fun migrate(db: SupportSQLiteDatabase) {
+      db.execSQL("ALTER TABLE settings ADD COLUMN special_seasons_enabled INTEGER NOT NULL DEFAULT 0")
     }
   }
 
   private val migration13 = object : Migration(12, 13) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      database.execSQL(
+    override fun migrate(db: SupportSQLiteDatabase) {
+      db.execSQL(
         "CREATE TABLE IF NOT EXISTS `shows_translations` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
           "`id_trakt` INTEGER NOT NULL, `title` TEXT NOT NULL, `language` TEXT NOT NULL, `overview` TEXT NOT NULL, " +
           "`created_at` INTEGER NOT NULL, `updated_at` INTEGER NOT NULL, " +
           "FOREIGN KEY(`id_trakt`) REFERENCES `shows`(`id_trakt`) ON DELETE CASCADE)",
       )
-      database.execSQL("CREATE UNIQUE INDEX index_shows_translations_id_trakt ON shows_translations(id_trakt)")
+      db.execSQL("CREATE UNIQUE INDEX index_shows_translations_id_trakt ON shows_translations(id_trakt)")
 
-      database.execSQL(
+      db.execSQL(
         "CREATE TABLE IF NOT EXISTS `episodes_translations` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
           "`id_trakt` INTEGER NOT NULL, `id_trakt_show` INTEGER NOT NULL, " +
           "`title` TEXT NOT NULL, `language` TEXT NOT NULL, `overview` TEXT NOT NULL, " +
           "`created_at` INTEGER NOT NULL, `updated_at` INTEGER NOT NULL, " +
           "FOREIGN KEY(`id_trakt_show`) REFERENCES `shows`(`id_trakt`) ON DELETE CASCADE)",
       )
-      database.execSQL("CREATE UNIQUE INDEX index_episodes_translations_id_trakt ON episodes_translations(id_trakt)")
-      database.execSQL("CREATE INDEX index_episodes_translations_id_trakt_show ON episodes_translations(id_trakt_show)")
+      db.execSQL("CREATE UNIQUE INDEX index_episodes_translations_id_trakt ON episodes_translations(id_trakt)")
+      db.execSQL("CREATE INDEX index_episodes_translations_id_trakt_show ON episodes_translations(id_trakt_show)")
 
-      database.execSQL(
+      db.execSQL(
         "CREATE TABLE IF NOT EXISTS `sync_translations_log` (" +
           "`id_show_trakt` INTEGER PRIMARY KEY NOT NULL, " +
           "`synced_at` INTEGER NOT NULL)",
@@ -131,21 +131,21 @@ class Migrations(
   }
 
   private val migration14 = object : Migration(13, 14) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      database.execSQL("ALTER TABLE shows_images ADD COLUMN source TEXT NOT NULL DEFAULT 'tvdb'")
+    override fun migrate(db: SupportSQLiteDatabase) {
+      db.execSQL("ALTER TABLE shows_images ADD COLUMN source TEXT NOT NULL DEFAULT 'tvdb'")
     }
   }
 
   private val migration15 = object : Migration(14, 15) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      database.execSQL("ALTER TABLE settings ADD COLUMN show_anticipated_movies INTEGER NOT NULL DEFAULT 0")
-      database.execSQL("ALTER TABLE settings ADD COLUMN discover_movies_filter_genres TEXT NOT NULL DEFAULT ''")
-      database.execSQL("ALTER TABLE settings ADD COLUMN discover_movies_filter_feed TEXT NOT NULL DEFAULT 'HOT'")
-      database.execSQL("ALTER TABLE settings ADD COLUMN my_movies_all_sort_by TEXT NOT NULL DEFAULT 'NAME'")
-      database.execSQL("ALTER TABLE settings ADD COLUMN see_later_movies_sort_by TEXT NOT NULL DEFAULT 'NAME'")
-      database.execSQL("ALTER TABLE settings ADD COLUMN progress_movies_sort_by TEXT NOT NULL DEFAULT 'NAME'")
+    override fun migrate(db: SupportSQLiteDatabase) {
+      db.execSQL("ALTER TABLE settings ADD COLUMN show_anticipated_movies INTEGER NOT NULL DEFAULT 0")
+      db.execSQL("ALTER TABLE settings ADD COLUMN discover_movies_filter_genres TEXT NOT NULL DEFAULT ''")
+      db.execSQL("ALTER TABLE settings ADD COLUMN discover_movies_filter_feed TEXT NOT NULL DEFAULT 'HOT'")
+      db.execSQL("ALTER TABLE settings ADD COLUMN my_movies_all_sort_by TEXT NOT NULL DEFAULT 'NAME'")
+      db.execSQL("ALTER TABLE settings ADD COLUMN see_later_movies_sort_by TEXT NOT NULL DEFAULT 'NAME'")
+      db.execSQL("ALTER TABLE settings ADD COLUMN progress_movies_sort_by TEXT NOT NULL DEFAULT 'NAME'")
 
-      database.execSQL(
+      db.execSQL(
         "CREATE TABLE IF NOT EXISTS `movies` (" +
           "`id_trakt` INTEGER PRIMARY KEY NOT NULL, " +
           "`id_tmdb` INTEGER NOT NULL DEFAULT -1, " +
@@ -167,7 +167,7 @@ class Migrations(
           "`updated_at` INTEGER NOT NULL DEFAULT -1)",
       )
 
-      database.execSQL(
+      db.execSQL(
         "CREATE TABLE IF NOT EXISTS `movies_discover` (" +
           "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
           "`id_trakt` INTEGER NOT NULL DEFAULT -1, " +
@@ -175,9 +175,9 @@ class Migrations(
           "`updated_at` INTEGER NOT NULL DEFAULT -1, " +
           "FOREIGN KEY(`id_trakt`) REFERENCES `movies`(`id_trakt`) ON DELETE CASCADE)",
       )
-      database.execSQL("CREATE INDEX index_discover_movies_id_trakt ON movies_discover(id_trakt)")
+      db.execSQL("CREATE INDEX index_discover_movies_id_trakt ON movies_discover(id_trakt)")
 
-      database.execSQL(
+      db.execSQL(
         "CREATE TABLE IF NOT EXISTS `movies_images` (" +
           "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
           "`id_tmdb` INTEGER NOT NULL DEFAULT -1, " +
@@ -186,7 +186,7 @@ class Migrations(
           "`source` TEXT NOT NULL DEFAULT 'tmdb')",
       )
 
-      database.execSQL(
+      db.execSQL(
         "CREATE TABLE IF NOT EXISTS `movies_translations` (" +
           "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
           "`id_trakt` INTEGER NOT NULL, `title` TEXT NOT NULL, " +
@@ -196,15 +196,15 @@ class Migrations(
           "`updated_at` INTEGER NOT NULL, " +
           "FOREIGN KEY(`id_trakt`) REFERENCES `movies`(`id_trakt`) ON DELETE CASCADE)",
       )
-      database.execSQL("CREATE UNIQUE INDEX index_movies_translations_id_trakt ON movies_translations(id_trakt)")
+      db.execSQL("CREATE UNIQUE INDEX index_movies_translations_id_trakt ON movies_translations(id_trakt)")
 
-      database.execSQL(
+      db.execSQL(
         "CREATE TABLE IF NOT EXISTS `sync_movies_translations_log` (" +
           "`id_movie_trakt` INTEGER PRIMARY KEY NOT NULL, " +
           "`synced_at` INTEGER NOT NULL)",
       )
 
-      database.execSQL(
+      db.execSQL(
         "CREATE TABLE IF NOT EXISTS `movies_related` (" +
           "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
           "`id_trakt` INTEGER NOT NULL  DEFAULT -1, " +
@@ -212,12 +212,12 @@ class Migrations(
           "`updated_at` INTEGER NOT NULL DEFAULT -1, " +
           "FOREIGN KEY(`id_trakt_related_movie`) REFERENCES `movies`(`id_trakt`) ON DELETE CASCADE)",
       )
-      database.execSQL("CREATE INDEX index_movies_related_id_trakt ON movies_related(id_trakt_related_movie)")
+      db.execSQL("CREATE INDEX index_movies_related_id_trakt ON movies_related(id_trakt_related_movie)")
 
-      database.execSQL("ALTER TABLE actors ADD COLUMN id_tmdb_movie INTEGER NOT NULL DEFAULT -1")
-      database.execSQL("ALTER TABLE actors ADD COLUMN id_tmdb INTEGER NOT NULL DEFAULT -1")
+      db.execSQL("ALTER TABLE actors ADD COLUMN id_tmdb_movie INTEGER NOT NULL DEFAULT -1")
+      db.execSQL("ALTER TABLE actors ADD COLUMN id_tmdb INTEGER NOT NULL DEFAULT -1")
 
-      database.execSQL(
+      db.execSQL(
         "CREATE TABLE IF NOT EXISTS `movies_my_movies` (" +
           "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
           "`id_trakt` INTEGER NOT NULL DEFAULT -1, " +
@@ -225,9 +225,9 @@ class Migrations(
           "`updated_at` INTEGER NOT NULL DEFAULT -1, " +
           "FOREIGN KEY(`id_trakt`) REFERENCES `movies`(`id_trakt`) ON DELETE CASCADE)",
       )
-      database.execSQL("CREATE INDEX index_movies_my_movies_id_trakt ON movies_my_movies(id_trakt)")
+      db.execSQL("CREATE INDEX index_movies_my_movies_id_trakt ON movies_my_movies(id_trakt)")
 
-      database.execSQL(
+      db.execSQL(
         "CREATE TABLE IF NOT EXISTS `movies_see_later` (" +
           "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
           "`id_trakt` INTEGER NOT NULL DEFAULT -1, " +
@@ -235,43 +235,43 @@ class Migrations(
           "`updated_at` INTEGER NOT NULL DEFAULT -1, " +
           "FOREIGN KEY(`id_trakt`) REFERENCES `movies`(`id_trakt`) ON DELETE CASCADE)",
       )
-      database.execSQL("CREATE INDEX index_movies_see_later_id_trakt ON movies_see_later(id_trakt)")
+      db.execSQL("CREATE INDEX index_movies_see_later_id_trakt ON movies_see_later(id_trakt)")
 
-      database.execSQL(
+      db.execSQL(
         "CREATE TABLE IF NOT EXISTS `sync_movies_log` (" +
           "`id_movie_trakt` INTEGER PRIMARY KEY NOT NULL DEFAULT -1, " +
           "`synced_at` INTEGER NOT NULL DEFAULT 0)",
       )
 
-      database.execSQL(
+      db.execSQL(
         "CREATE TABLE IF NOT EXISTS `sync_trakt_log` (" +
           "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
           "`id_trakt` INTEGER NOT NULL, " +
           "`type` TEXT NOT NULL, " +
           "`synced_at` INTEGER NOT NULL)",
       )
-      database.execSQL("CREATE INDEX index_sync_trakt_log_id_trakt ON sync_trakt_log(id_trakt)")
-      database.execSQL("CREATE INDEX index_sync_trakt_log_type ON sync_trakt_log(type)")
-      database.execSQL("CREATE UNIQUE INDEX index_sync_trakt_log_id_trakt_type ON sync_trakt_log(id_trakt, type)")
+      db.execSQL("CREATE INDEX index_sync_trakt_log_id_trakt ON sync_trakt_log(id_trakt)")
+      db.execSQL("CREATE INDEX index_sync_trakt_log_type ON sync_trakt_log(type)")
+      db.execSQL("CREATE UNIQUE INDEX index_sync_trakt_log_id_trakt_type ON sync_trakt_log(id_trakt, type)")
     }
   }
 
   private val migration16 = object : Migration(15, 16) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      database.execSQL("ALTER TABLE settings ADD COLUMN show_collection_shows INTEGER NOT NULL DEFAULT 1")
-      database.execSQL("ALTER TABLE settings ADD COLUMN show_collection_movies INTEGER NOT NULL DEFAULT 1")
+    override fun migrate(db: SupportSQLiteDatabase) {
+      db.execSQL("ALTER TABLE settings ADD COLUMN show_collection_shows INTEGER NOT NULL DEFAULT 1")
+      db.execSQL("ALTER TABLE settings ADD COLUMN show_collection_movies INTEGER NOT NULL DEFAULT 1")
     }
   }
 
   private val migration17 = object : Migration(16, 17) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      database.execSQL("ALTER TABLE settings ADD COLUMN widgets_show_label INTEGER NOT NULL DEFAULT 1")
+    override fun migrate(db: SupportSQLiteDatabase) {
+      db.execSQL("ALTER TABLE settings ADD COLUMN widgets_show_label INTEGER NOT NULL DEFAULT 1")
     }
   }
 
   private val migration18 = object : Migration(17, 18) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      with(database) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+      with(db) {
         execSQL("ALTER TABLE actors ADD COLUMN id_tmdb_show INTEGER NOT NULL DEFAULT -1")
         execSQL("DELETE FROM actors")
 
@@ -285,16 +285,16 @@ class Migrations(
   }
 
   private val migration19 = object : Migration(18, 19) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      with(database) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+      with(db) {
         execSQL("ALTER TABLE settings ADD COLUMN my_movies_recent_is_enabled INTEGER NOT NULL DEFAULT 1")
       }
     }
   }
 
   private val migration20 = object : Migration(19, 20) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      with(database) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+      with(db) {
         execSQL(
           "CREATE TABLE IF NOT EXISTS `custom_images` (" +
             "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
@@ -309,18 +309,18 @@ class Migrations(
   }
 
   private val migration21 = object : Migration(20, 21) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      with(database) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+      with(db) {
         execSQL("ALTER TABLE settings ADD COLUMN quick_rate_enabled INTEGER NOT NULL DEFAULT 0")
       }
     }
   }
 
   private val migration22 = object : Migration(21, 22) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      with(database) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+      with(db) {
         execSQL("ALTER TABLE shows ADD COLUMN created_at INTEGER NOT NULL DEFAULT -1")
-        val cursor = database.query("SELECT id_trakt, updated_at FROM shows")
+        val cursor = db.query("SELECT id_trakt, updated_at FROM shows")
         while (cursor.moveToNext()) {
           val id = cursor.getLong(cursor.getColumnIndexOrThrow("id_trakt"))
           val updatedAt = cursor.getLong(cursor.getColumnIndexOrThrow("updated_at"))
@@ -331,8 +331,8 @@ class Migrations(
   }
 
   private val migration23 = object : Migration(22, 23) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      with(database) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+      with(db) {
         execSQL(
           "CREATE TABLE IF NOT EXISTS `custom_lists` (" +
             "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
@@ -360,8 +360,8 @@ class Migrations(
   }
 
   private val migration24 = object : Migration(23, 24) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      with(database) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+      with(db) {
         execSQL(
           "CREATE TABLE IF NOT EXISTS `custom_list_item` (" +
             "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
@@ -389,8 +389,8 @@ class Migrations(
   }
 
   private val migration25 = object : Migration(24, 25) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      with(database) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+      with(db) {
         execSQL(
           "CREATE TABLE IF NOT EXISTS `news` (" +
             "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
@@ -413,16 +413,16 @@ class Migrations(
   }
 
   private val migration26 = object : Migration(25, 26) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      with(database) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+      with(db) {
         execSQL("ALTER TABLE settings ADD COLUMN progress_upcoming_enabled INTEGER NOT NULL DEFAULT 1")
       }
     }
   }
 
   private val migration27 = object : Migration(26, 27) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      with(database) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+      with(db) {
         execSQL(
           "CREATE TABLE IF NOT EXISTS `movies_ratings` (" +
             "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
@@ -457,8 +457,8 @@ class Migrations(
   }
 
   private val migration28 = object : Migration(27, 28) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      with(database) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+      with(db) {
         execSQL(
           "CREATE TABLE IF NOT EXISTS `movies_streamings` (" +
             "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
@@ -499,10 +499,10 @@ class Migrations(
   }
 
   private val migration29 = object : Migration(28, 29) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      with(database) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+      with(db) {
         execSQL("ALTER TABLE movies ADD COLUMN created_at INTEGER NOT NULL DEFAULT -1")
-        val cursor = database.query("SELECT id_trakt, updated_at FROM movies")
+        val cursor = db.query("SELECT id_trakt, updated_at FROM movies")
         while (cursor.moveToNext()) {
           val id = cursor.getLong(cursor.getColumnIndexOrThrow("id_trakt"))
           val updatedAt = cursor.getLong(cursor.getColumnIndexOrThrow("updated_at"))
@@ -523,8 +523,8 @@ class Migrations(
   }
 
   private val migration30 = object : Migration(29, 30) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      with(database) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+      with(db) {
         execSQL("DROP TABLE actors")
         execSQL(
           "CREATE TABLE IF NOT EXISTS `people` (" +
@@ -596,8 +596,8 @@ class Migrations(
   }
 
   private val migration31 = object : Migration(30, 31) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      with(database) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+      with(db) {
         execSQL(
           "CREATE TABLE IF NOT EXISTS `ratings` (" +
             "`id_trakt` INTEGER NOT NULL, " +
@@ -622,16 +622,16 @@ class Migrations(
   }
 
   private val migration32 = object : Migration(31, 32) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      database.execSQL("ALTER TABLE episodes ADD COLUMN episode_number_abs INTEGER")
+    override fun migrate(db: SupportSQLiteDatabase) {
+      db.execSQL("ALTER TABLE episodes ADD COLUMN episode_number_abs INTEGER")
     }
   }
 
   private val migration33 = object : Migration(32, 33) {
-    override fun migrate(database: SupportSQLiteDatabase) {
+    override fun migrate(db: SupportSQLiteDatabase) {
       val preferences = context.applicationContext.getSharedPreferences("PREFERENCES_NETWORK", MODE_PRIVATE)
       val preferencesEditor = preferences.edit()
-      val cursor = database.query("SELECT trakt_token, trakt_refresh_token FROM user")
+      val cursor = db.query("SELECT trakt_token, trakt_refresh_token FROM user")
       while (cursor.moveToNext()) {
         val accessToken = cursor.getString(cursor.getColumnIndexOrThrow("trakt_token"))
         val refreshToken = cursor.getString(cursor.getColumnIndexOrThrow("trakt_refresh_token"))
@@ -643,16 +643,16 @@ class Migrations(
   }
 
   private val migration34 = object : Migration(33, 34) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      with(database) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+      with(db) {
         execSQL("ALTER TABLE episodes ADD COLUMN last_watched_at INTEGER")
         execSQL("ALTER TABLE shows_my_shows ADD COLUMN last_watched_at INTEGER")
-        val cursor = database.query("SELECT id_trakt, updated_at FROM shows_my_shows")
+        val cursor = db.query("SELECT id_trakt, updated_at FROM shows_my_shows")
         while (cursor.moveToNext()) {
           val idShow = cursor.getLong(cursor.getColumnIndexOrThrow("id_trakt"))
           val updatedAt = cursor.getLong(cursor.getColumnIndexOrThrow("updated_at"))
 
-          val epCursor = database.query(
+          val epCursor = db.query(
             "SELECT season_number, episode_number FROM episodes WHERE id_show_trakt == $idShow AND is_watched == 1 " +
               "ORDER BY season_number DESC, episode_number DESC LIMIT 1",
           )
@@ -675,14 +675,14 @@ class Migrations(
   }
 
   private val migration35 = object : Migration(34, 35) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      database.execSQL("ALTER TABLE settings ADD COLUMN discover_filter_networks TEXT NOT NULL DEFAULT ''")
+    override fun migrate(db: SupportSQLiteDatabase) {
+      db.execSQL("ALTER TABLE settings ADD COLUMN discover_filter_networks TEXT NOT NULL DEFAULT ''")
     }
   }
 
   private val migration36 = object : Migration(35, 36) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      with(database) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+      with(db) {
         execSQL(
           "CREATE TABLE IF NOT EXISTS `movies_collections` (" +
             "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
@@ -718,9 +718,9 @@ class Migrations(
   }
 
   private val migration37 = object : Migration(36, 37) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      with(database) {
-        val cursor = database.query("SELECT my_shows_recent_is_enabled, my_movies_recent_is_enabled FROM settings")
+    override fun migrate(db: SupportSQLiteDatabase) {
+      with(db) {
+        val cursor = db.query("SELECT my_shows_recent_is_enabled, my_movies_recent_is_enabled FROM settings")
         while (cursor.moveToNext()) {
           val myShowsRecentsEnabled = cursor.getInt(cursor.getColumnIndexOrThrow("my_shows_recent_is_enabled"))
           val myMoviesRecentsEnabled = cursor.getInt(cursor.getColumnIndexOrThrow("my_movies_recent_is_enabled"))
@@ -734,9 +734,9 @@ class Migrations(
   }
 
   private val migration38 = object : Migration(37, 38) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      with(database) {
-        val cursor = database.query("SELECT progress_upcoming_enabled FROM settings")
+    override fun migrate(db: SupportSQLiteDatabase) {
+      with(db) {
+        val cursor = db.query("SELECT progress_upcoming_enabled FROM settings")
         while (cursor.moveToNext()) {
           val isEnabled = cursor.getInt(cursor.getColumnIndexOrThrow("progress_upcoming_enabled"))
           if (isEnabled != 1) {
@@ -752,32 +752,32 @@ class Migrations(
   }
 
   private val migration39 = object : Migration(38, 39) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      with(database) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+      with(db) {
         execSQL("DROP TABLE IF EXISTS news")
       }
     }
   }
 
   private val migration40 = object : Migration(39, 40) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      with(database) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+      with(db) {
         execSQL("DROP TABLE IF EXISTS custom_images")
       }
     }
   }
 
   private val migration41 = object : Migration(40, 41) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      with(database) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+      with(db) {
         execSQL("ALTER TABLE episodes ADD COLUMN last_exported_at INTEGER")
       }
     }
   }
 
   private val migration42 = object : Migration(41, 42) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      with(database) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+      with(db) {
         // Scrob lists/items have no Trakt id, so they need their own identity column
         // to be matched against on subsequent syncs without colliding with Trakt-origin rows.
         execSQL("ALTER TABLE custom_lists ADD COLUMN id_scrob INTEGER")
@@ -787,8 +787,8 @@ class Migrations(
   }
 
   private val migration43 = object : Migration(42, 43) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      with(database) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+      with(db) {
         // Durable outbox for QuickSync pushes to the Scrob server.
         // Rows survive process death and offline periods until drained.
         execSQL(
@@ -809,8 +809,8 @@ class Migrations(
   }
 
   private val migration44 = object : Migration(43, 44) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      with(database) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+      with(db) {
         // Remote list item id for Scrob list pushes (DELETE needs the server item id).
         execSQL("ALTER TABLE custom_list_item ADD COLUMN id_scrob_item INTEGER NOT NULL DEFAULT -1")
         // Target list + media type for QuickSync watchlist (list item) operations.
@@ -821,8 +821,8 @@ class Migrations(
   }
 
   private val migration45 = object : Migration(44, 45) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      with(database) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+      with(db) {
         execSQL("ALTER TABLE custom_lists DROP COLUMN allow_comments")
         execSQL("ALTER TABLE custom_lists DROP COLUMN comment_count")
         execSQL("ALTER TABLE episodes DROP COLUMN comments_count")
@@ -833,8 +833,8 @@ class Migrations(
   }
 
   private val migration46 = object : Migration(45, 46) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      with(database) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+      with(db) {
         execSQL("ALTER TABLE custom_lists DROP COLUMN id_slug")
         execSQL("ALTER TABLE movies DROP COLUMN id_slug")
         execSQL("ALTER TABLE shows DROP COLUMN id_slug")
@@ -843,8 +843,8 @@ class Migrations(
   }
 
   private val migration47 = object : Migration(46, 47) {
-    override fun migrate(database: SupportSQLiteDatabase) {
-      with(database) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+      with(db) {
         execSQL("DROP INDEX IF EXISTS index_custom_lists_id_trakt")
         execSQL("ALTER TABLE custom_lists DROP COLUMN id_trakt")
       }

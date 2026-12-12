@@ -68,6 +68,7 @@ import me.everything.android.ui.overscroll.IOverScrollState.STATE_DRAG_START_SID
 import me.everything.android.ui.overscroll.OverScrollBounceEffectDecoratorBase
 import me.everything.android.ui.overscroll.VerticalOverScrollBounceEffectDecorator
 import javax.inject.Inject
+import com.michaldrabik.ui_base.utilities.extensions.requireSerializable
 
 @AndroidEntryPoint
 class ProgressMoviesFragment :
@@ -170,7 +171,7 @@ class ProgressMoviesFragment :
       OverScrollBounceEffectDecoratorBase.DEFAULT_DECELERATE_FACTOR,
     ).apply {
       setOverScrollUpdateListener { _, state, offset ->
-        binding.progressMoviesOverscroll?.run {
+        binding.progressMoviesOverscroll.run {
           if (offset > 0) {
             val value = (offset / OVERSCROLL_OFFSET).coerceAtMost(1F)
             val valueTranslation = offset / OVERSCROLL_OFFSET_TRANSLATION
@@ -259,8 +260,8 @@ class ProgressMoviesFragment :
     val args = SortOrderBottomSheet.createBundle(options, order, type)
 
     requireParentFragment().setFragmentResultListener(REQUEST_SORT_ORDER) { _, bundle ->
-      val sortOrder = bundle.getSerializable(ARG_SELECTED_SORT_ORDER) as SortOrder
-      val sortType = bundle.getSerializable(ARG_SELECTED_SORT_TYPE) as SortType
+      val sortOrder = bundle.requireSerializable<SortOrder>(ARG_SELECTED_SORT_ORDER)
+      val sortType = bundle.requireSerializable<SortType>(ARG_SELECTED_SORT_TYPE)
       viewModel.setSortOrder(sortOrder, sortType)
     }
 

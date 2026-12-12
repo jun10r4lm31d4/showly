@@ -79,7 +79,7 @@ class MainInitialsCase @Inject constructor(
     val locales = LocaleListCompat.getAdjustedDefault()
     val appLanguages = AppLanguage.values()
 
-    if (locales.size() == 1 && !locales[0]?.language.equals(Locale("en").language)) {
+    if (locales.size() == 1 && !locales[0]?.language.equals(Locale.forLanguageTag("en").language)) {
       appLanguages.forEach { appLanguage ->
         if (appLanguage.code.equals(locales[0]?.language, ignoreCase = true)) {
           return appLanguage
@@ -91,7 +91,7 @@ class MainInitialsCase @Inject constructor(
       val languagesCodes = arrayOf(locales[0], locales[1])
         .filterNotNull()
         .map { it.language.lowercase() }
-      if (languagesCodes.any { it != Locale(Config.DEFAULT_LANGUAGE).language }) {
+      if (languagesCodes.any { it != Locale.forLanguageTag(Config.DEFAULT_LANGUAGE).language }) {
         val languageCodes = appLanguages.map { it.code }
         languagesCodes.forEach { language ->
           if (language in languageCodes) {

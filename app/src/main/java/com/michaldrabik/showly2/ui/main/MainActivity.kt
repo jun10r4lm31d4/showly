@@ -192,7 +192,6 @@ class MainActivity :
         val destination = when (viewModel.getMode()) {
           SHOWS -> com.michaldrabik.ui_navigation.R.id.progressMainFragment
           MOVIES -> com.michaldrabik.ui_navigation.R.id.progressMoviesMainFragment
-          else -> throw IllegalStateException()
         }
         setStartDestination(destination)
       }
@@ -239,7 +238,7 @@ class MainActivity :
             }
             else -> {
               remove()
-              super.onBackPressed()
+              onBackPressedDispatcher.onBackPressed()
             }
           }
         }

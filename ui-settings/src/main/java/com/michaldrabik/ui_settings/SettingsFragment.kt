@@ -68,7 +68,7 @@ class SettingsFragment :
 
   private fun setupView() {
     with(binding) {
-      settingsToolbar.setOnClickListener { activity?.onBackPressed() }
+      settingsToolbar.setOnClickListener { activity?.onBackPressedDispatcher?.onBackPressed() }
       settingsFilters.onFilterClick = { viewModel.setFilter(it) }
     }
   }

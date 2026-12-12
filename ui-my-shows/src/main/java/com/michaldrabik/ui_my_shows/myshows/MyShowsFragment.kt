@@ -55,6 +55,7 @@ import com.michaldrabik.ui_my_shows.utilities.MyShowsListItemDecoration
 import com.michaldrabik.ui_navigation.java.NavigationArgs
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
+import com.michaldrabik.ui_base.utilities.extensions.requireSerializable
 
 @AndroidEntryPoint
 class MyShowsFragment :
@@ -182,7 +183,6 @@ class MyShowsFragment :
     (requireParentFragment() as? FollowedShowsFragment)?.openShowMenu(show)
   }
 
-  @Suppress("DEPRECATION")
   private fun openSortOrderDialog(
     section: MyShowsSection,
     order: SortOrder,
@@ -193,8 +193,8 @@ class MyShowsFragment :
     val args = SortOrderBottomSheet.createBundle(options, order, type, key)
 
     requireParentFragment().setFragmentResultListener(key) { requestKey, bundle ->
-      val sortOrder = bundle.getSerializable(NavigationArgs.ARG_SELECTED_SORT_ORDER) as SortOrder
-      val sortType = bundle.getSerializable(NavigationArgs.ARG_SELECTED_SORT_TYPE) as SortType
+      val sortOrder = bundle.requireSerializable<SortOrder>(NavigationArgs.ARG_SELECTED_SORT_ORDER)
+      val sortType = bundle.requireSerializable<SortType>(NavigationArgs.ARG_SELECTED_SORT_TYPE)
       MyShowsSection
         .values()
         .find { NavigationArgs.requestSortOrderSection(it.name) == requestKey }

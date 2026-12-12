@@ -4,7 +4,7 @@ import android.os.Bundle
 import android.os.Parcelable
 import android.text.format.DateFormat
 import android.view.View
-import androidx.core.os.bundleOf
+import com.michaldrabik.ui_base.utilities.extensions.bundleOf
 import androidx.fragment.app.setFragmentResult
 import com.google.android.material.datepicker.CalendarConstraints
 import com.google.android.material.datepicker.MaterialDatePicker

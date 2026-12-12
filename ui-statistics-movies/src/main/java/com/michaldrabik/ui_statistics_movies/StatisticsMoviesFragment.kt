@@ -2,7 +2,7 @@ package com.michaldrabik.ui_statistics_movies
 
 import android.os.Bundle
 import android.view.View
-import androidx.core.os.bundleOf
+import com.michaldrabik.ui_base.utilities.extensions.bundleOf
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.fragment.app.viewModels
@@ -49,7 +49,7 @@ class StatisticsMoviesFragment : BaseFragment<StatisticsMoviesViewModel>(R.layou
 
   private fun setupView() {
     with(binding) {
-      statisticsMoviesToolbar.setOnClickListener { activity?.onBackPressed() }
+      statisticsMoviesToolbar.setOnClickListener { activity?.onBackPressedDispatcher?.onBackPressed() }
       statisticsMoviesRatings.onMovieClickListener = {
         openMovieDetails(it.movie.traktId)
       }

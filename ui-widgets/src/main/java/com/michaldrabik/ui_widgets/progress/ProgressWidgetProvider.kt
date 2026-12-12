@@ -63,6 +63,9 @@ class ProgressWidgetProvider : BaseWidgetProvider() {
     appWidgetIds?.forEach { updateWidget(context, appWidgetManager, it) }
   }
 
+  // Service-backed collection widgets have no non-deprecated equivalent on minSdk 24.
+  // RemoteCollectionItems would require building every item and bitmap up front.
+  @Suppress("DEPRECATION")
   private fun updateWidget(
     context: Context,
     appWidgetManager: AppWidgetManager,
@@ -122,7 +125,7 @@ class ProgressWidgetProvider : BaseWidgetProvider() {
           val episodeId = intent.getLongExtra(EXTRA_EPISODE_ID, -1L)
           val seasonId = intent.getLongExtra(EXTRA_SEASON_ID, -1L)
           val showId = intent.getLongExtra(EXTRA_SHOW_ID, -1L)
-          ProgressWidgetEpisodeCheckService.initialize(
+          ProgressWidgetEpisodeCheckWorker.initialize(
             context.applicationContext,
             episodeId,
             seasonId,

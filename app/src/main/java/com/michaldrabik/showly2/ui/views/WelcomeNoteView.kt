@@ -30,7 +30,7 @@ class WelcomeNoteView : FrameLayout {
 
   fun setLanguage(language: AppLanguage) {
     if (language == AppLanguage.ENGLISH) return
-    val locale = Locale(language.code)
+    val locale = Locale.forLanguageTag(language.code)
     with(binding) {
       viewWelcomeNoteTitle.text = context.getLocaleStringResource(locale, R.string.textDisclaimerTitle)
       viewWelcomeNoteMessage.text = context.getLocaleStringResource(locale, R.string.textDisclaimerText)

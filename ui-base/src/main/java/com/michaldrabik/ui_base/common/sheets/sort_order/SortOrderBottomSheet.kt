@@ -4,7 +4,7 @@ import android.annotation.SuppressLint
 import android.graphics.Typeface
 import android.os.Bundle
 import android.view.View
-import androidx.core.os.bundleOf
+import com.michaldrabik.ui_base.utilities.extensions.bundleOf
 import androidx.core.view.children
 import androidx.fragment.app.setFragmentResult
 import com.michaldrabik.ui_base.BaseBottomSheetFragment

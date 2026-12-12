@@ -34,6 +34,7 @@ import com.michaldrabik.ui_people.details.PersonDetailsArgs
 import com.michaldrabik.ui_people.details.PersonDetailsBottomSheet
 import com.michaldrabik.ui_people.list.PeopleListBottomSheet
 import dagger.hilt.android.AndroidEntryPoint
+import com.michaldrabik.ui_base.utilities.extensions.optionalParcelable
 
 @AndroidEntryPoint
 class MovieDetailsPeopleFragment : BaseFragment<MovieDetailsPeopleViewModel>(R.layout.fragment_movie_details_people) {
@@ -160,12 +161,11 @@ class MovieDetailsPeopleFragment : BaseFragment<MovieDetailsPeopleViewModel>(R.l
     }
   }
 
-  @Suppress("DEPRECATION")
   private fun handleSheetResult() {
     requireParentFragment()
       .setFragmentResultListener(REQUEST_DETAILS) { _, bundle ->
-        val person = bundle.getParcelable<Person>(ARG_PERSON)
-        val personArgs = bundle.getParcelable<PersonDetailsArgs>(ARG_PERSON_ARGS)
+        val person = bundle.optionalParcelable<Person>(ARG_PERSON)
+        val personArgs = bundle.optionalParcelable<PersonDetailsArgs>(ARG_PERSON_ARGS)
         person?.let {
           viewModel.saveLastPerson(it, personArgs)
           bundle.clear()

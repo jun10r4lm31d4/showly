@@ -59,6 +59,9 @@ class ProgressMoviesWidgetProvider : BaseWidgetProvider() {
     appWidgetIds?.forEach { updateWidget(context, appWidgetManager, it) }
   }
 
+  // Service-backed collection widgets have no non-deprecated equivalent on minSdk 24.
+  // RemoteCollectionItems would require building every item and bitmap up front.
+  @Suppress("DEPRECATION")
   private fun updateWidget(
     context: Context,
     appWidgetManager: AppWidgetManager,
@@ -122,7 +125,7 @@ class ProgressMoviesWidgetProvider : BaseWidgetProvider() {
         }
         intent.extras?.containsKey(EXTRA_CHECK_MOVIE_ID) == true -> {
           val movieId = intent.getLongExtra(EXTRA_CHECK_MOVIE_ID, -1L)
-          ProgressMoviesWidgetCheckService.initialize(
+          ProgressMoviesWidgetCheckWorker.initialize(
             context.applicationContext,
             IdTrakt(movieId),
           )
