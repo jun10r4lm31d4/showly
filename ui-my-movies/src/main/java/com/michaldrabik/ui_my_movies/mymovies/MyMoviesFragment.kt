@@ -50,6 +50,7 @@ import com.michaldrabik.ui_my_movies.mymovies.utilities.MyMoviesListItemDecorati
 import com.michaldrabik.ui_navigation.java.NavigationArgs
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
+import com.michaldrabik.ui_base.utilities.extensions.requireSerializable
 
 @AndroidEntryPoint
 class MyMoviesFragment :
@@ -183,8 +184,8 @@ class MyMoviesFragment :
     val args = SortOrderBottomSheet.createBundle(options, order, type)
 
     requireParentFragment().setFragmentResultListener(NavigationArgs.REQUEST_SORT_ORDER) { _, bundle ->
-      val sortOrder = bundle.getSerializable(NavigationArgs.ARG_SELECTED_SORT_ORDER) as SortOrder
-      val sortType = bundle.getSerializable(NavigationArgs.ARG_SELECTED_SORT_TYPE) as SortType
+      val sortOrder = bundle.requireSerializable<SortOrder>(NavigationArgs.ARG_SELECTED_SORT_ORDER)
+      val sortType = bundle.requireSerializable<SortType>(NavigationArgs.ARG_SELECTED_SORT_TYPE)
       viewModel.setSortOrder(sortOrder, sortType)
     }
 

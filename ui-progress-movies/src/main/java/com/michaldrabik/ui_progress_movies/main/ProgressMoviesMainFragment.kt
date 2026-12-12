@@ -88,7 +88,7 @@ class ProgressMoviesMainFragment :
     setupInsets()
 
     launchAndRepeatStarted(
-      { viewModel.uiState.collect { it } },
+      { viewModel.uiState.collect { } },
       doAfterLaunch = { viewModel.loadProgress() },
     )
   }
@@ -184,7 +184,7 @@ class ProgressMoviesMainFragment :
         exitSearch()
       } else {
         isEnabled = false
-        activity?.onBackPressed()
+        activity?.onBackPressedDispatcher?.onBackPressed()
       }
     }
   }

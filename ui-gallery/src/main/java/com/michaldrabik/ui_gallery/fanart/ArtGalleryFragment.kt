@@ -25,6 +25,7 @@ import com.michaldrabik.ui_base.utilities.extensions.gone
 import com.michaldrabik.ui_base.utilities.extensions.nextPage
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.openWebUrl
+import com.michaldrabik.ui_base.utilities.extensions.requireSerializable
 import com.michaldrabik.ui_base.utilities.extensions.updateTopMargin
 import com.michaldrabik.ui_base.utilities.extensions.visible
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
@@ -54,8 +55,8 @@ class ArtGalleryFragment : BaseFragment<ArtGalleryViewModel>(R.layout.fragment_a
 
   private val showId by lazy { IdTrakt(arguments?.getLong(ARG_SHOW_ID, -1) ?: -1) }
   private val movieId by lazy { IdTrakt(arguments?.getLong(ARG_MOVIE_ID, -1) ?: -1) }
-  private val family by lazy { arguments?.getSerializable(ARG_FAMILY) as ImageFamily }
-  private val type by lazy { arguments?.getSerializable(ARG_TYPE) as ImageType }
+  private val family by lazy { requireSerializable<ImageFamily>(ARG_FAMILY) }
+  private val type by lazy { requireSerializable<ImageType>(ARG_TYPE) }
 
   private var galleryAdapter: ArtGalleryAdapter? = null
 
@@ -111,7 +112,7 @@ class ArtGalleryFragment : BaseFragment<ArtGalleryViewModel>(R.layout.fragment_a
   private fun setupView() {
     with(binding) {
       artGalleryBackArrow.onClick {
-        requireActivity().onBackPressed()
+        requireActivity().onBackPressedDispatcher.onBackPressed()
       }
       artGalleryBrowserIcon.onClick {
         val currentIndex = artGalleryPager.currentItem

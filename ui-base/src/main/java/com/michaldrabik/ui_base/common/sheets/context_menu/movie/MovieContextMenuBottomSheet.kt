@@ -3,7 +3,7 @@ package com.michaldrabik.ui_base.common.sheets.context_menu.movie
 import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.View
-import androidx.core.os.bundleOf
+import com.michaldrabik.ui_base.utilities.extensions.bundleOf
 import androidx.core.widget.ImageViewCompat
 import androidx.fragment.app.viewModels
 import com.michaldrabik.common.Config.SPOILERS_HIDE_SYMBOL
@@ -81,7 +81,7 @@ class MovieContextMenuBottomSheet : ContextMenuBottomSheet() {
         if (item.translation?.title.isNullOrBlank()) {
           item.movie.title
         } else {
-          item.translation?.title
+          item.translation.title
         }
 
       renderItemDescription(item)
@@ -130,7 +130,7 @@ class MovieContextMenuBottomSheet : ContextMenuBottomSheet() {
         if (item.translation?.overview.isNullOrBlank()) {
           item.movie.overview
         } else {
-          item.translation?.overview
+          item.translation.overview
         }
 
       val isMyMovieHidden = item.spoilers.isMyMoviesHidden && item.isMyMovie

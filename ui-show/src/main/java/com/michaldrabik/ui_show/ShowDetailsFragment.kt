@@ -10,7 +10,7 @@ import android.view.ViewGroup.MarginLayoutParams
 import android.view.animation.DecelerateInterpolator
 import androidx.activity.addCallback
 import androidx.constraintlayout.widget.ConstraintSet
-import androidx.core.os.bundleOf
+import com.michaldrabik.ui_base.utilities.extensions.bundleOf
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateMargins
 import androidx.core.view.updatePadding
@@ -77,6 +77,7 @@ import com.michaldrabik.ui_show.views.AddToShowsButton
 import dagger.hilt.android.AndroidEntryPoint
 import timber.log.Timber
 import java.util.Locale.ENGLISH
+import com.michaldrabik.ui_base.utilities.extensions.optionalParcelable
 
 @SuppressLint("SetTextI18n", "DefaultLocale", "SourceLockedOrientationActivity")
 @AndroidEntryPoint
@@ -125,7 +126,7 @@ class ShowDetailsFragment : BaseFragment<ShowDetailsViewModel>(R.layout.fragment
     with(binding) {
       hideNavigation()
       showDetailsImageGuideline.setGuidelineBegin((imageHeight * imageRatio).toInt())
-      showDetailsBackArrow.onClick { requireActivity().onBackPressed() }
+      showDetailsBackArrow.onClick { requireActivity().onBackPressedDispatcher.onBackPressed() }
       showDetailsImage.onClick {
         val bundle = bundleOf(
           ARG_SHOW_ID to showId.id,
@@ -179,7 +180,7 @@ class ShowDetailsFragment : BaseFragment<ShowDetailsViewModel>(R.layout.fragment
 
   private fun handleEvent(event: Event<*>) {
     when (event) {
-      is Finish -> requireActivity().onBackPressed()
+      is Finish -> requireActivity().onBackPressedDispatcher.onBackPressed()
     }
   }
 
@@ -382,7 +383,7 @@ class ShowDetailsFragment : BaseFragment<ShowDetailsViewModel>(R.layout.fragment
 
   private fun openRateDialog() {
     setFragmentResultListener(NavigationArgs.REQUEST_RATING) { _, bundle ->
-      when (bundle.getParcelable<RatingsBottomSheet.Options.Operation>(NavigationArgs.RESULT)) {
+      when (bundle.optionalParcelable<RatingsBottomSheet.Options.Operation>(NavigationArgs.RESULT)) {
         SAVE -> renderSnack(MessageEvent.Info(com.michaldrabik.ui_base.R.string.textRateSaved))
         REMOVE -> renderSnack(MessageEvent.Info(com.michaldrabik.ui_base.R.string.textRateRemoved))
         else -> Timber.w("Unknown result")

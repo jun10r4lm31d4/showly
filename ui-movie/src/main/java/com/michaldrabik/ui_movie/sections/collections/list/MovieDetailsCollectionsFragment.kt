@@ -27,6 +27,7 @@ import com.michaldrabik.ui_movie.sections.collections.list.recycler.MovieCollect
 import com.michaldrabik.ui_navigation.java.NavigationArgs
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_COLLECTION_ID
 import dagger.hilt.android.AndroidEntryPoint
+import com.michaldrabik.ui_base.utilities.extensions.optionalParcelable
 
 @AndroidEntryPoint
 class MovieDetailsCollectionsFragment :
@@ -89,14 +90,13 @@ class MovieDetailsCollectionsFragment :
     }
   }
 
-  @Suppress("DEPRECATION")
   private fun openCollectionDetails(
     movie: Movie,
     collection: MovieCollection,
   ) {
     requireParentFragment()
       .setFragmentResultListener(NavigationArgs.REQUEST_DETAILS) { _, bundle ->
-        bundle.getParcelable<IdTrakt>(ARG_COLLECTION_ID)?.let {
+        bundle.optionalParcelable<IdTrakt>(ARG_COLLECTION_ID)?.let {
           viewModel.saveLastOpenedCollection(it)
         }
       }

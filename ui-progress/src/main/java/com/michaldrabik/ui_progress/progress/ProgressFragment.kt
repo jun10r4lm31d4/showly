@@ -70,6 +70,7 @@ import me.everything.android.ui.overscroll.IOverScrollState.STATE_DRAG_START_SID
 import me.everything.android.ui.overscroll.OverScrollBounceEffectDecoratorBase
 import me.everything.android.ui.overscroll.VerticalOverScrollBounceEffectDecorator
 import javax.inject.Inject
+import com.michaldrabik.ui_base.utilities.extensions.requireSerializable
 
 @AndroidEntryPoint
 class ProgressFragment :
@@ -291,8 +292,8 @@ class ProgressFragment :
     val args = SortOrderBottomSheet.createBundle(options, order, type, newAtTop = Pair(true, newAtTop))
 
     requireParentFragment().setFragmentResultListener(REQUEST_SORT_ORDER) { _, bundle ->
-      val sortOrder = bundle.getSerializable(ARG_SELECTED_SORT_ORDER) as SortOrder
-      val sortType = bundle.getSerializable(ARG_SELECTED_SORT_TYPE) as SortType
+      val sortOrder = bundle.requireSerializable<SortOrder>(ARG_SELECTED_SORT_ORDER)
+      val sortType = bundle.requireSerializable<SortType>(ARG_SELECTED_SORT_TYPE)
       val newTop = bundle.getBoolean(ARG_SELECTED_NEW_AT_TOP)
       viewModel.setSortOrder(sortOrder, sortType, newTop)
     }

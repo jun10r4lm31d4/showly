@@ -79,12 +79,12 @@ class PeopleRepository @Inject constructor(
       if (idTrakt == null) return@coroutineScope emptyList()
 
       // Return locally cached data if available
-      val timestamp = localSource.peopleCredits.getTimestampForPerson(idTrakt!!)
+      val timestamp = localSource.peopleCredits.getTimestampForPerson(idTrakt)
       if (timestamp != null && nowUtcMillis() - timestamp < Config.PEOPLE_CREDITS_CACHE_DURATION) {
         val localCredits = mutableListOf<PersonCredit>()
 
-        val showsCreditsAsync = async { localSource.peopleCredits.getAllShowsForPerson(idTrakt!!) }
-        val moviesCreditsAsync = async { localSource.peopleCredits.getAllMoviesForPerson(idTrakt!!) }
+        val showsCreditsAsync = async { localSource.peopleCredits.getAllShowsForPerson(idTrakt) }
+        val moviesCreditsAsync = async { localSource.peopleCredits.getAllMoviesForPerson(idTrakt) }
         val shows = showsCreditsAsync.await()
         val movies = moviesCreditsAsync.await()
 
@@ -110,8 +110,8 @@ class PeopleRepository @Inject constructor(
 
       // Return remote fetched data if available and cache it locally
       val type = if (person.department == Department.ACTING) Type.CAST else Type.CREW
-      val showsCreditsAsync = async { remoteSource.trakt.fetchPersonShowsCredits(idTrakt!!, type) }
-      val moviesCreditsAsync = async { remoteSource.trakt.fetchPersonMoviesCredits(idTrakt!!, type) }
+      val showsCreditsAsync = async { remoteSource.trakt.fetchPersonShowsCredits(idTrakt, type) }
+      val moviesCreditsAsync = async { remoteSource.trakt.fetchPersonMoviesCredits(idTrakt, type) }
       val remoteCredits = awaitAll(showsCreditsAsync, moviesCreditsAsync)
         .flatten()
         .map {
@@ -126,7 +126,7 @@ class PeopleRepository @Inject constructor(
       val localCredits = remoteCredits.map {
         PersonCredits(
           id = 0,
-          idTraktPerson = idTrakt!!,
+          idTraktPerson = idTrakt,
           idTraktShow = it.show?.traktId,
           idTraktMovie = it.movie?.traktId,
           type = if (it.show != null) Mode.SHOWS.type else Mode.MOVIES.type,
@@ -142,7 +142,7 @@ class PeopleRepository @Inject constructor(
         transactions.withTransaction {
           shows.upsert(remoteShows.map { mappers.show.toDatabase(it) })
           movies.upsert(remoteMovies.map { mappers.movie.toDatabase(it) })
-          peopleCredits.insertSingle(idTrakt!!, localCredits)
+          peopleCredits.insertSingle(idTrakt, localCredits)
         }
       }
 

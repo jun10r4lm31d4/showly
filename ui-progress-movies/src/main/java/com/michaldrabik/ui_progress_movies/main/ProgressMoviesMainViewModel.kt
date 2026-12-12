@@ -33,7 +33,7 @@ class ProgressMoviesMainViewModel @Inject constructor(
 
   init {
     viewModelScope.launch {
-      eventsManager.events.collect { it }
+      eventsManager.events.collect { }
     }
   }
 

@@ -176,7 +176,7 @@ class FollowedShowsFragment :
         exitSearch()
       } else {
         isEnabled = false
-        activity?.onBackPressed()
+        activity?.onBackPressedDispatcher?.onBackPressed()
       }
     }
   }

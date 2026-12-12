@@ -3,7 +3,7 @@ package com.michaldrabik.ui_people.gallery
 import android.os.Bundle
 import android.view.View
 import androidx.activity.addCallback
-import androidx.core.os.bundleOf
+import com.michaldrabik.ui_base.utilities.extensions.bundleOf
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.viewModels
 import com.michaldrabik.ui_base.BaseFragment
@@ -60,7 +60,7 @@ class PersonGalleryFragment : BaseFragment<PersonGalleryViewModel>(R.layout.frag
   private fun setupView() {
     with(binding) {
       personGalleryBackArrow.onClick {
-        requireActivity().onBackPressed()
+        requireActivity().onBackPressedDispatcher.onBackPressed()
       }
       personGalleryBrowserIcon.onClick {
         val currentIndex = personGalleryPager.currentItem

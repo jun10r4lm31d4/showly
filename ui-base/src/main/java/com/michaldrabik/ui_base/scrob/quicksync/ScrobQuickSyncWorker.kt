@@ -138,7 +138,7 @@ class ScrobQuickSyncWorker @AssistedInject constructor(
     }
 
   private suspend fun drainLegacyPayload(): Result? {
-    val operations = inputData.getStringArray(KEY_OPERATIONS).orEmpty()
+    val operations = inputData.getNullableStringArray(KEY_OPERATIONS)?.filterNotNull().orEmpty()
     if (operations.isEmpty()) return null
 
     Timber.d("Draining ${operations.size} legacy inline operation(s).")

@@ -66,7 +66,7 @@ class BackupExportFragment : BaseFragment<BackupExportViewModel>(R.layout.fragme
 
   private fun setupView() {
     with(binding) {
-      toolbar.onClick { activity?.onBackPressed() }
+      toolbar.onClick { activity?.onBackPressedDispatcher?.onBackPressed() }
       exportButton.onClick { createNewExport() }
     }
   }

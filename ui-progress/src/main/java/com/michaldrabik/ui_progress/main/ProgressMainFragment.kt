@@ -98,7 +98,7 @@ class ProgressMainFragment :
     setupInsets()
 
     launchAndRepeatStarted(
-      { viewModel.uiState.collect { it } },
+      { viewModel.uiState.collect { } },
       { viewModel.messageFlow.collect { showSnack(it) } },
       { viewModel.eventFlow.collect { handleEvent(it) } },
       doAfterLaunch = { viewModel.loadProgress() },
@@ -214,7 +214,7 @@ class ProgressMainFragment :
         exitSearch()
       } else {
         isEnabled = false
-        activity?.onBackPressed()
+        activity?.onBackPressedDispatcher?.onBackPressed()
       }
     }
   }

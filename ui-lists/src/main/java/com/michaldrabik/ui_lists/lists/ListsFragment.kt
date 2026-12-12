@@ -6,7 +6,7 @@ import android.view.View.GONE
 import android.view.View.VISIBLE
 import android.view.ViewGroup.MarginLayoutParams
 import androidx.activity.addCallback
-import androidx.core.os.bundleOf
+import com.michaldrabik.ui_base.utilities.extensions.bundleOf
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.postDelayed
 import androidx.core.view.updateLayoutParams
@@ -60,6 +60,7 @@ import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_LIST
 import com.michaldrabik.ui_navigation.java.NavigationArgs.REQUEST_CREATE_LIST
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
+import com.michaldrabik.ui_base.utilities.extensions.requireSerializable
 
 @AndroidEntryPoint
 class ListsFragment :
@@ -106,7 +107,7 @@ class ListsFragment :
 
     launchAndRepeatStarted(
       { viewModel.uiState.collect { render(it) } },
-      { eventsManager.events.collect { it } },
+      { eventsManager.events.collect { } },
       doAfterLaunch = { viewModel.loadItems(resetScroll = false) },
     )
   }
@@ -251,7 +252,7 @@ class ListsFragment :
         exitSearch()
       } else {
         isEnabled = false
-        activity?.onBackPressed()
+        activity?.onBackPressedDispatcher?.onBackPressed()
       }
     }
   }
@@ -303,8 +304,8 @@ class ListsFragment :
     val args = SortOrderBottomSheet.createBundle(options, sortOrder, sortType)
 
     setFragmentResultListener(NavigationArgs.REQUEST_SORT_ORDER) { _, bundle ->
-      val order = bundle.getSerializable(NavigationArgs.ARG_SELECTED_SORT_ORDER) as SortOrder
-      val type = bundle.getSerializable(NavigationArgs.ARG_SELECTED_SORT_TYPE) as SortType
+      val order = bundle.requireSerializable<SortOrder>(NavigationArgs.ARG_SELECTED_SORT_ORDER)
+      val type = bundle.requireSerializable<SortType>(NavigationArgs.ARG_SELECTED_SORT_TYPE)
       viewModel.setSortOrder(order, type)
     }
 

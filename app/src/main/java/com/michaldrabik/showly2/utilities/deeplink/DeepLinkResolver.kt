@@ -1,7 +1,7 @@
 package com.michaldrabik.showly2.utilities.deeplink
 
 import android.content.Intent
-import androidx.core.os.bundleOf
+import com.michaldrabik.ui_base.utilities.extensions.bundleOf
 import androidx.navigation.NavController
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.michaldrabik.showly2.R

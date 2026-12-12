@@ -64,7 +64,7 @@ class BackupImportFragment : BaseFragment<BackupImportViewModel>(R.layout.fragme
 
   private fun setupView() {
     with(binding) {
-      toolbar.onClick { activity?.onBackPressed() }
+      toolbar.onClick { activity?.onBackPressedDispatcher?.onBackPressed() }
       importButton.onClick { openNewImport() }
     }
   }

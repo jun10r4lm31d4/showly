@@ -42,9 +42,11 @@ sealed class ProgressListItem(
     val spoilers: SpoilersSettings? = null,
   ) : ProgressListItem(show, image, isLoading) {
 
-    fun isNew() =
-      episode?.firstAired?.isBefore(nowUtc()) ?: false &&
-        nowUtcMillis() - (episode?.firstAired?.toMillis() ?: 0) < Config.NEW_BADGE_DURATION
+    fun isNew(): Boolean {
+      val firstAired = episode?.firstAired ?: return false
+      return firstAired.isBefore(nowUtc()) &&
+        nowUtcMillis() - firstAired.toMillis() < Config.NEW_BADGE_DURATION
+    }
 
     fun requireEpisode() = episode!!
 

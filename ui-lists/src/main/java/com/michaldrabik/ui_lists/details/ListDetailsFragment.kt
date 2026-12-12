@@ -8,7 +8,7 @@ import android.view.ViewGroup
 import androidx.activity.addCallback
 import androidx.appcompat.widget.PopupMenu
 import androidx.core.content.ContextCompat
-import androidx.core.os.bundleOf
+import com.michaldrabik.ui_base.utilities.extensions.bundleOf
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.fragment.app.setFragmentResultListener
@@ -67,6 +67,7 @@ import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_SHOW_ID
 import com.michaldrabik.ui_navigation.java.NavigationArgs.REQUEST_SORT_ORDER
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
+import com.michaldrabik.ui_base.utilities.extensions.requireSerializable
 
 @AndroidEntryPoint
 class ListDetailsFragment :
@@ -150,7 +151,7 @@ class ListDetailsFragment :
           if (isReorderMode) {
             toggleReorderMode()
           } else {
-            activity?.onBackPressed()
+            activity?.onBackPressedDispatcher?.onBackPressed()
           }
         }
       }
@@ -234,8 +235,8 @@ class ListDetailsFragment :
     val args = SortOrderBottomSheet.createBundle(options, order, type)
 
     setFragmentResultListener(REQUEST_SORT_ORDER) { _, bundle ->
-      val sortOrder = bundle.getSerializable(ARG_SELECTED_SORT_ORDER) as SortOrder
-      val sortType = bundle.getSerializable(ARG_SELECTED_SORT_TYPE) as SortType
+      val sortOrder = bundle.requireSerializable<SortOrder>(ARG_SELECTED_SORT_ORDER)
+      val sortType = bundle.requireSerializable<SortType>(ARG_SELECTED_SORT_TYPE)
       viewModel.setSortOrder(list.id, sortOrder, sortType)
     }
 
@@ -319,7 +320,7 @@ class ListDetailsFragment :
             layoutManager = ListDetailsLayoutManagerProvider
               .provideLayoutManger(requireContext(), it, tabletGridSpanSize)
             adapter?.listViewMode = it
-            fragmentListDetailsRecycler?.let { recycler ->
+            fragmentListDetailsRecycler.let { recycler ->
               recycler.layoutManager = layoutManager
               recycler.adapter = adapter
             }
@@ -404,7 +405,7 @@ class ListDetailsFragment :
           if (it) disableUi() else enableUi()
         }
         deleteEvent?.let { event ->
-          event.consume()?.let { activity?.onBackPressed() }
+          event.consume()?.let { activity?.onBackPressedDispatcher?.onBackPressed() }
         }
       }
     }

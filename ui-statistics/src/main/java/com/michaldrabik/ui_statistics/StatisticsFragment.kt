@@ -2,7 +2,7 @@ package com.michaldrabik.ui_statistics
 
 import android.os.Bundle
 import android.view.View
-import androidx.core.os.bundleOf
+import com.michaldrabik.ui_base.utilities.extensions.bundleOf
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.fragment.app.viewModels
@@ -50,7 +50,7 @@ class StatisticsFragment : BaseFragment<StatisticsViewModel>(R.layout.fragment_s
 
   private fun setupView() {
     with(binding) {
-      statisticsToolbar.setOnClickListener { activity?.onBackPressed() }
+      statisticsToolbar.setOnClickListener { activity?.onBackPressedDispatcher?.onBackPressed() }
       statisticsMostWatchedShows.run {
         onLoadMoreClickListener = { addLimit -> viewModel.loadData(addLimit) }
         onShowClickListener = {
