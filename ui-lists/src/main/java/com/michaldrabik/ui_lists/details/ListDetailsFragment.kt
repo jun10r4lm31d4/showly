@@ -23,7 +23,6 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.michaldrabik.common.Mode
 import com.michaldrabik.repository.settings.SettingsViewModeRepository
 import com.michaldrabik.ui_base.BaseFragment
-import com.michaldrabik.ui_base.common.ListViewMode.LIST_NORMAL
 import com.michaldrabik.ui_base.common.sheets.sort_order.SortOrderBottomSheet
 import com.michaldrabik.ui_base.utilities.extensions.add
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
@@ -161,7 +160,6 @@ class ListDetailsFragment :
         translationY = headerTranslation
       }
       fragmentListDetailsManageButton.onClick { toggleReorderMode() }
-      fragmentListDetailsViewModeButton.onClick { }
     }
   }
 
@@ -176,7 +174,7 @@ class ListDetailsFragment :
 
   private fun setupRecycler() {
     layoutManager = ListDetailsLayoutManagerProvider
-      .provideLayoutManger(requireContext(), LIST_NORMAL, tabletGridSpanSize)
+      .provideLayoutManger(requireContext(), tabletGridSpanSize)
     adapter = ListDetailsAdapter(
       itemClickListener = { openItemDetails(it) },
       missingImageListener = { item: ListDetailsItem, force: Boolean ->
@@ -315,22 +313,6 @@ class ListDetailsFragment :
     uiState.run {
       renderTitle(listDetails?.name, listItems?.size)
       with(binding) {
-        viewMode.let {
-          if (adapter?.listViewMode != it) {
-            layoutManager = ListDetailsLayoutManagerProvider
-              .provideLayoutManger(requireContext(), it, tabletGridSpanSize)
-            adapter?.listViewMode = it
-            fragmentListDetailsRecycler.let { recycler ->
-              recycler.layoutManager = layoutManager
-              recycler.adapter = adapter
-            }
-            fragmentListDetailsViewModeButton.setImageResource(
-              when (it) {
-                LIST_NORMAL -> com.michaldrabik.ui_base.R.drawable.ic_view_list
-              },
-            )
-          }
-        }
         listDetails?.let { details ->
           fragmentListDetailsToolbar.subtitle = details.description
           fragmentListDetailsMoreButton.onClick { openPopupMenu() }
@@ -340,7 +322,6 @@ class ListDetailsFragment :
           val isRealEmpty = it.isEmpty() && listDetails?.filterTypeLocal?.containsAll(Mode.getAll()) == true
           fragmentListDetailsEmptyView.root.fadeIf(it.isEmpty())
           fragmentListDetailsManageButton.visibleIf(!isRealEmpty)
-          fragmentListDetailsViewModeButton.visibleIf(!isRealEmpty)
 
           val scrollTop = resetScroll?.consume() == true
           view?.post {
@@ -362,7 +343,6 @@ class ListDetailsFragment :
 
           fragmentListDetailsManageButton.visibleIf(!isManageMode)
           fragmentListDetailsMoreButton.visibleIf(!isManageMode)
-          fragmentListDetailsViewModeButton.visibleIf(!isManageMode)
 
           if (isManageMode) {
             fragmentListDetailsToolbar.title = getString(R.string.textChangeRanks)

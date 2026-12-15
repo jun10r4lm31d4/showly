@@ -5,8 +5,6 @@ import androidx.recyclerview.widget.AsyncListDiffer
 import androidx.recyclerview.widget.RecyclerView
 import com.michaldrabik.ui_base.BaseAdapter
 import com.michaldrabik.ui_base.BaseMovieAdapter
-import com.michaldrabik.ui_base.common.ListViewMode
-import com.michaldrabik.ui_base.common.ListViewMode.LIST_NORMAL
 import com.michaldrabik.ui_model.SortOrder
 import com.michaldrabik.ui_model.SortType
 import com.michaldrabik.ui_my_shows.common.recycler.CollectionListItem.FiltersItem
@@ -20,7 +18,6 @@ class CollectionAdapter(
   private val itemLongClickListener: (CollectionListItem) -> Unit,
   private val sortChipClickListener: (SortOrder, SortType) -> Unit,
   private val upcomingChipClickListener: () -> Unit,
-  private val listViewChipClickListener: () -> Unit,
   private val networksChipClickListener: () -> Unit,
   private val genresChipClickListener: () -> Unit,
   private val missingImageListener: (CollectionListItem, Boolean) -> Unit,
@@ -37,20 +34,12 @@ class CollectionAdapter(
 
   override val asyncDiffer = AsyncListDiffer(this, CollectionItemDiffCallback())
 
-  var listViewMode: ListViewMode = LIST_NORMAL
-    set(value) {
-      field = value
-      notifyItemRangeChanged(0, asyncDiffer.currentList.size)
-    }
-
   override fun onCreateViewHolder(
     parent: ViewGroup,
     viewType: Int,
   ) = when (viewType) {
     VIEW_TYPE_SHOW -> BaseMovieAdapter.BaseViewHolder(
-      when (listViewMode) {
-        LIST_NORMAL -> CollectionShowView(parent.context)
-      }.apply {
+      CollectionShowView(parent.context).apply {
         itemClickListener = this@CollectionAdapter.itemClickListener
         itemLongClickListener = this@CollectionAdapter.itemLongClickListener
         missingImageListener = this@CollectionAdapter.missingImageListener
@@ -61,7 +50,6 @@ class CollectionAdapter(
       CollectionShowFiltersView(parent.context).apply {
         onSortChipClicked = this@CollectionAdapter.sortChipClickListener
         onFilterUpcomingClicked = this@CollectionAdapter.upcomingChipClickListener
-        onListViewModeClicked = this@CollectionAdapter.listViewChipClickListener
         onNetworksChipClick = this@CollectionAdapter.networksChipClickListener
         onGenresChipClick = this@CollectionAdapter.genresChipClickListener
         isUpcomingChipVisible = upcomingChipVisible
@@ -76,12 +64,10 @@ class CollectionAdapter(
   ) {
     when (val item = asyncDiffer.currentList[position]) {
       is FiltersItem -> {
-        (holder.itemView as CollectionShowFiltersView).bind(item, listViewMode)
+        (holder.itemView as CollectionShowFiltersView).bind(item)
       }
       is ShowItem -> {
-        when (listViewMode) {
-          LIST_NORMAL -> (holder.itemView as CollectionShowView).bind(item)
-        }
+        (holder.itemView as CollectionShowView).bind(item)
       }
     }
   }

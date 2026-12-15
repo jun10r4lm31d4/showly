@@ -13,7 +13,6 @@ import androidx.recyclerview.widget.SimpleItemAnimator
 import com.michaldrabik.common.Config.LISTS_GRID_SPAN
 import com.michaldrabik.repository.settings.SettingsViewModeRepository
 import com.michaldrabik.ui_base.BaseFragment
-import com.michaldrabik.ui_base.common.ListViewMode.LIST_NORMAL
 import com.michaldrabik.ui_base.common.OnScrollResetListener
 import com.michaldrabik.ui_base.common.OnSearchClickListener
 import com.michaldrabik.ui_base.common.sheets.sort_order.SortOrderBottomSheet
@@ -88,7 +87,6 @@ class WatchlistFragment :
   private fun setupRecycler() {
     layoutManager = CollectionMovieLayoutManagerProvider.provideLayoutManger(
       context = requireContext(),
-      viewMode = LIST_NORMAL,
       gridSpanSize = settings.tabletGridSpanSize,
     )
     adapter = CollectionAdapter(
@@ -99,7 +97,6 @@ class WatchlistFragment :
       upcomingChipClickListener = viewModel::toggleUpcomingFilter,
       missingImageListener = viewModel::loadMissingImage,
       missingTranslationListener = viewModel::loadMissingTranslation,
-      listViewChipClickListener = {},
       listChangeListener = {
         binding.watchlistMoviesRecycler.scrollToPosition(0)
         (requireParentFragment() as FollowedMoviesFragment).resetTranslations()
@@ -132,29 +129,13 @@ class WatchlistFragment :
 
   private fun render(uiState: WatchlistUiState) {
     uiState.run {
-      viewMode.let {
-        if (adapter?.listViewMode != it) {
-          layoutManager = CollectionMovieLayoutManagerProvider.provideLayoutManger(
-            context = requireContext(),
-            viewMode = it,
-            gridSpanSize = tabletGridSpanSize,
-          )
-          adapter?.listViewMode = it
-          binding.watchlistMoviesRecycler.let { recycler ->
-            recycler.layoutManager = layoutManager
-            recycler.adapter = adapter
-          }
-        }
-      }
       items.let {
         val notifyChange = resetScroll?.consume() == true
         adapter?.setItems(it, notifyChange = notifyChange)
         (layoutManager as? GridLayoutManager)?.withSpanSizeLookup { pos ->
           when (adapter?.getItems()?.get(pos)) {
             is FiltersItem -> {
-              when (viewMode) {
-                LIST_NORMAL -> if (isTablet) tabletGridSpanSize else LISTS_GRID_SPAN
-              }
+              if (isTablet) tabletGridSpanSize else LISTS_GRID_SPAN
             }
             is MovieItem -> {
               1

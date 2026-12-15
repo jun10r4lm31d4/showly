@@ -8,7 +8,6 @@ import com.michaldrabik.common.Mode.MOVIES
 import com.michaldrabik.common.Mode.SHOWS
 import com.michaldrabik.repository.images.MovieImagesProvider
 import com.michaldrabik.repository.images.ShowImagesProvider
-import com.michaldrabik.ui_base.common.ListViewMode
 import com.michaldrabik.ui_base.utilities.events.Event
 import com.michaldrabik.ui_base.utilities.events.MessageEvent
 import com.michaldrabik.ui_base.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
@@ -57,7 +56,6 @@ class ListDetailsViewModel @Inject constructor(
   private val scrollState = MutableStateFlow<Event<Boolean>?>(null)
   private val loadingState = MutableStateFlow(false)
   private val filtersVisibleState = MutableStateFlow(false)
-  private val viewModeState = MutableStateFlow(ListViewMode.LIST_NORMAL)
 
   fun loadDetails(id: Long) {
     viewModelScope.launch {
@@ -229,8 +227,7 @@ class ListDetailsViewModel @Inject constructor(
     listDeleteState,
     scrollState,
     filtersVisibleState,
-    viewModeState,
-  ) { s1, s2, s3, s4, s5, s6, s7, s8, s9 ->
+  ) { s1, s2, s3, s4, s5, s6, s7, s8 ->
     ListDetailsUiState(
       listDetails = s1,
       listItems = s2,
@@ -240,7 +237,6 @@ class ListDetailsViewModel @Inject constructor(
       deleteEvent = s6,
       resetScroll = s7,
       isFiltersVisible = s8,
-      viewMode = s9,
     )
   }.stateIn(
     scope = viewModelScope,

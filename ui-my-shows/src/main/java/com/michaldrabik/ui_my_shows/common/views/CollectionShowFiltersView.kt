@@ -7,8 +7,6 @@ import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.FrameLayout
 import androidx.core.content.ContextCompat
-import com.michaldrabik.ui_base.common.ListViewMode
-import com.michaldrabik.ui_base.common.ListViewMode.LIST_NORMAL
 import com.michaldrabik.ui_base.utilities.extensions.onClick
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_model.SortOrder
@@ -29,7 +27,6 @@ class CollectionShowFiltersView : FrameLayout {
 
   var onSortChipClicked: ((SortOrder, SortType) -> Unit)? = null
   var onFilterUpcomingClicked: (() -> Unit)? = null
-  var onListViewModeClicked: (() -> Unit)? = null
   var onNetworksChipClick: (() -> Unit)? = null
   var onGenresChipClick: (() -> Unit)? = null
 
@@ -47,7 +44,6 @@ class CollectionShowFiltersView : FrameLayout {
 
   fun bind(
     item: CollectionListItem.FiltersItem,
-    viewMode: ListViewMode,
   ) {
     with(binding) {
       val sortIcon = when (item.sortType) {
@@ -103,15 +99,9 @@ class CollectionShowFiltersView : FrameLayout {
         UpcomingFilter.UPCOMING -> context.getString(com.michaldrabik.ui_base.R.string.textWatchlistIncoming)
         UpcomingFilter.RELEASED -> context.getString(com.michaldrabik.ui_model.R.string.textMovieStatusReleased)
       }
-      followedShowsListViewChip.setChipIconResource(
-        when (viewMode) {
-          LIST_NORMAL -> com.michaldrabik.ui_base.R.drawable.ic_view_list
-        },
-      )
 
       followedShowsSortingChip.onClick { onSortChipClicked?.invoke(item.sortOrder, item.sortType) }
       followedShowsUpcomingChip.onClick { onFilterUpcomingClicked?.invoke() }
-      followedShowsListViewChip.onClick { onListViewModeClicked?.invoke() }
       followedShowsNetworksChip.onClick { onNetworksChipClick?.invoke() }
       followedShowsGenresChip.onClick { onGenresChipClick?.invoke() }
     }
